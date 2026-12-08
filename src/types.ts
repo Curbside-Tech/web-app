@@ -6,7 +6,6 @@ export interface Treatment {
   description: string;
   mode: TreatmentMode;
   subscriptionRequired: boolean;
-  healthieUrl: string; // Add this property to store the Healthie form URL
   price?: string;
   durationMinutes?: string;
   category?: string;

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { TreatmentAlgorithm } from '../data/algorithms';
+import { healthie } from '../config/healthie';
 
 interface DynamicTriageProps {
   algorithm: TreatmentAlgorithm;
@@ -43,6 +44,7 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
   }, [algorithm]);
 
   const currentQuestion = algorithm.questions[currentStep];
+  const bookingUrl = healthie.bookingEmbedUrl(algorithm.id);
   // A step that points at a question that doesn't exist must never render a blank card.
   const isMissingStep =
     currentStep !== 'er' && currentStep !== 'form' && !Object.hasOwn(algorithm.questions, currentStep);
@@ -191,19 +193,26 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
               </div>
 
               <div className="triage-embed-frame">
-                <iframe
-                  key={algorithm.healthieUrl}
-                  src={algorithm.healthieUrl}
-                  style={{ width: '100%', height: '100%', minHeight: '620px', border: 'none' }}
-                  title={`${algorithm.name} Booking Form`}
-                />
+                {bookingUrl ? (
+                  <iframe
+                    key={bookingUrl}
+                    src={bookingUrl}
+                    style={{ width: '100%', height: '100%', minHeight: '620px', border: 'none' }}
+                    title={`${algorithm.name} Booking Form`}
+                  />
+                ) : (
+                  <p className="p-6 text-sm text-slate-600">
+                    Online booking for this service isn&apos;t available right now. Please contact{' '}
+                    <a href="mailto:support@curbsidehealth.com" className="underline">support@curbsidehealth.com</a>.
+                  </p>
+                )}
               </div>
 
               <div className="triage-post-form">
                 <p>Finished submitting your form?</p>
                 <div>
                   <a
-                    href="https://securestaging.gethealthie.com/users/sign_in"
+                    href={healthie.portalSignInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="triage-primary-button"

@@ -70,7 +70,9 @@ src/
 
 ## Integration notes
 
-Booking forms are embedded from Healthie staging URLs configured with the treatment data. Replace these with the intended environment's URLs before production use. The app currently contains client-side pages and interactions; connect authentication, data storage, and any production APIs before treating it as a live care service.
+Booking forms and the patient portal link come from one config, [src/config/healthieConfig.ts](src/config/healthieConfig.ts), driven by `VITE_HEALTHIE_*` environment variables (see [.env.example](.env.example)). With no variables set, the app uses the Healthie **staging** account used for testing.
+
+To go live, set all five variables in Vercel for the Production environment, using the production Healthie account's ids, then redeploy. The build fails if a value is invalid, or if the base URL points at another account while any id is left on its staging default. The build log prints which Healthie environment it used. The app currently contains client-side pages and interactions; connect authentication, data storage, and any production APIs before treating it as a live care service.
 
 Currently, two official plugins are available:
 

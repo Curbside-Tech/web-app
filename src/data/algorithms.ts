@@ -13,7 +13,6 @@ export interface Question {
 export interface TreatmentAlgorithm {
   id: string;
   name: string;
-  healthieUrl: string;
   startQuestionId: string;
   questions: Record<string, Question>;
 }
@@ -23,8 +22,6 @@ export const ALGORITHMS: Record<string, TreatmentAlgorithm> = {
   uti: {
     id: 'uti',
     name: 'Urinary Tract Infection',
-    healthieUrl:
-      'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391967&form_only=true&primary_color=4A9625',
     startQuestionId: 'q1',
     questions: {
       q1: {
@@ -113,8 +110,6 @@ export const ALGORITHMS: Record<string, TreatmentAlgorithm> = {
   sti: {
     id: 'sti',
     name: 'STI Exposure & Screening',
-    healthieUrl:
-      'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391969&form_only=true&primary_color=4A9625',
     startQuestionId: 'q1',
     questions: {
       q1: {
@@ -160,8 +155,6 @@ export const ALGORITHMS: Record<string, TreatmentAlgorithm> = {
   uri: {
     id: 'uri',
     name: 'Upper Respiratory Infection',
-    healthieUrl:
-      'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391968&form_only=true&primary_color=4A9625',
     startQuestionId: 'q1',
     questions: {
       q1: {

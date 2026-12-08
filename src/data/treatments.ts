@@ -11,7 +11,6 @@ export const treatments: Treatment[] = [
     durationMinutes: '15 min dedicated physician review',
     category: 'Urinary Health',
     organSystem: 'Urinary & Renal System',
-    healthieUrl: 'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391965&form_only=true&primary_color=4A9625',
     popular: true,
     details: [
       'Focused clinical screening for acute uncomplicated cystitis',
@@ -31,7 +30,6 @@ export const treatments: Treatment[] = [
     durationMinutes: '15 min dedicated physician review',
     category: 'Respiratory Care',
     organSystem: 'Respiratory System',
-    healthieUrl: 'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391968&form_only=true&primary_color=4A9625',
     popular: true,
     details: [
       'Comprehensive symptom assessment for cold, cough, and sinus pain',
@@ -51,7 +49,6 @@ export const treatments: Treatment[] = [
     durationMinutes: '20 min dedicated physician review',
     category: 'Sexual Health',
     organSystem: 'Reproductive & Intimate Health',
-    healthieUrl: 'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391969&form_only=true&primary_color=4A9625',
     popular: false,
     details: [
       'Discreet, judgment-free clinical risk evaluation',
@@ -71,7 +68,6 @@ export const treatments: Treatment[] = [
     durationMinutes: '25 min live 1-on-1 physician visit',
     category: 'General Medicine',
     organSystem: 'Multi-System / Visual Exam',
-    healthieUrl: 'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391965&form_only=true&primary_color=4A9625',
     popular: false,
     details: [
       'Live HD video consultation from the comfort of your home',
@@ -91,7 +87,6 @@ export const treatments: Treatment[] = [
     durationMinutes: 'Continuous monthly care & priority review',
     category: 'Ongoing Care',
     organSystem: 'Metabolic & Preventive Health',
-    healthieUrl: 'https://securestaging.gethealthie.com/appointments/embed_appt?dietitian_id=6590487&embed_form_id=2391965&form_only=true&primary_color=4A9625',
     popular: false,
     details: [
       'Continuous physician monitoring and scheduled check-ins',
