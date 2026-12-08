@@ -9,13 +9,21 @@ export const US_STATES = [
   'Wisconsin', 'Wyoming',
 ] as const;
 
-export function isAtLeast18(dateOfBirth: string): boolean {
-  if (!dateOfBirth) return false;
-  const dob = new Date(dateOfBirth);
-  const today = new Date();
-  let age = today.getFullYear() - dob.getFullYear();
-  const monthDiff = today.getMonth() - dob.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+/**
+ * `dateOfBirth` is the `YYYY-MM-DD` value from an `<input type="date">`.
+ * It is compared as a calendar date. `new Date('YYYY-MM-DD')` would parse it as UTC
+ * midnight, which in US time zones is the previous day and let people register a day early.
+ */
+export function isAtLeast18(dateOfBirth: string, today: Date = new Date()): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateOfBirth);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]); // 1–12
+  const day = Number(match[3]);
+
+  let age = today.getFullYear() - year;
+  const todayMonth = today.getMonth() + 1;
+  if (todayMonth < month || (todayMonth === month && today.getDate() < day)) {
     age--;
   }
   return age >= 18;

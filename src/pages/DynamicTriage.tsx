@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ALGORITHMS } from '../data/algorithms';
+import type { TreatmentAlgorithm } from '../data/algorithms';
 
 interface DynamicTriageProps {
-  treatmentId: string;
+  algorithm: TreatmentAlgorithm;
 }
 
 const triagePresentation = {
@@ -27,23 +27,25 @@ const triagePresentation = {
   },
 };
 
-export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
+export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
   const navigate = useNavigate();
-  const algorithm = ALGORITHMS[treatmentId] || ALGORITHMS.uti;
   const presentation = triagePresentation[algorithm.id as keyof typeof triagePresentation] || triagePresentation.uti;
 
   const [currentStep, setCurrentStep] = useState<string>(algorithm.startQuestionId);
   const [history, setHistory] = useState<string[]>([]);
   const [textInput, setTextInput] = useState('');
 
-  // Reset steps when treatmentId changes
+  // Reset steps when the service changes
   useEffect(() => {
     setCurrentStep(algorithm.startQuestionId);
     setHistory([]);
     setTextInput('');
-  }, [treatmentId, algorithm]);
+  }, [algorithm]);
 
   const currentQuestion = algorithm.questions[currentStep];
+  // A step that points at a question that doesn't exist must never render a blank card.
+  const isMissingStep =
+    currentStep !== 'er' && currentStep !== 'form' && !Object.hasOwn(algorithm.questions, currentStep);
 
   // Navigate to next question step and push previous step to history
   const handleNextStep = (nextStep: string) => {
@@ -140,6 +142,23 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
             </span>
           </div>
 
+          {isMissingStep && (
+            <div className="triage-emergency" role="alert">
+              <div className="triage-emergency-icon">!</div>
+              <span>We can&apos;t continue online</span>
+              <h3>This check-in couldn&apos;t be completed</h3>
+              <p>
+                We weren&apos;t able to finish this check-in online. Please contact us at{' '}
+                <a href="mailto:support@curbsidehealth.com" className="underline">support@curbsidehealth.com</a>{' '}
+                to arrange care. If you are experiencing a medical emergency, call{' '}
+                <a href="tel:911" className="font-bold underline">911</a> or go to your nearest emergency room.
+              </p>
+              <button onClick={handleGoBack} className="triage-secondary-button">
+                Go back
+              </button>
+            </div>
+          )}
+
           {currentStep === 'er' && (
             <div className="triage-emergency">
               <div className="triage-emergency-icon">
@@ -192,7 +211,7 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
                     Sign In to Portal
                   </a>
                   <button
-                    onClick={() => navigate('/sign-up', { state: { treatmentId } })}
+                    onClick={() => navigate('/sign-up', { state: { treatmentId: algorithm.id } })}
                     className="triage-secondary-button"
                   >
                     Create Account
@@ -202,7 +221,7 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
             </div>
           )}
 
-          {currentStep !== 'er' && currentStep !== 'form' && currentQuestion && (
+          {currentStep !== 'er' && currentStep !== 'form' && !isMissingStep && (
             <div className="triage-question-state">
               <div className="triage-question-number">{String(history.length + 1).padStart(2, '0')}</div>
               <h3>

@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`triage algorithm "sti" > matches the clinician-approved routing (snapshot) 1`] = `
+[
+  "q1:YES => er",
+  "q1:NO > q2:YES => er",
+  "q1:NO > q2:NO > q2a:YES => er",
+  "q1:NO > q2:NO > q2a:NO > q3:YES => er",
+  "q1:NO > q2:NO > q2a:NO > q3:NO => form",
+]
+`;
+
+exports[`triage algorithm "uri" > matches the clinician-approved routing (snapshot) 1`] = `
+[
+  "q1:YES => er",
+  "q1:NO => form",
+]
+`;
+
+exports[`triage algorithm "uti" > matches the clinician-approved routing (snapshot) 1`] = `
+[
+  "q1:MALE => er",
+  "q1:FEMALE > q2:YES > q2_feel:YES > q2_surg:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:YES > q2_surg:NO => MISSING(q5)",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:YES > q3_hosp:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:YES > q3_hosp:NO > q4:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:YES > q3_hosp:NO > q4:NO > q4a:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:YES > q3_hosp:NO > q4:NO > q4a:NO => form",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:NO > q4:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:NO > q4:NO > q4a:YES => er",
+  "q1:FEMALE > q2:YES > q2_feel:No > q3:NO > q4:NO > q4a:NO => form",
+  "q1:FEMALE > q2:NO > q3:YES > q3_hosp:YES => er",
+  "q1:FEMALE > q2:NO > q3:YES > q3_hosp:NO > q4:YES => er",
+  "q1:FEMALE > q2:NO > q3:YES > q3_hosp:NO > q4:NO > q4a:YES => er",
+  "q1:FEMALE > q2:NO > q3:YES > q3_hosp:NO > q4:NO > q4a:NO => form",
+  "q1:FEMALE > q2:NO > q3:NO > q4:YES => er",
+  "q1:FEMALE > q2:NO > q3:NO > q4:NO > q4a:YES => er",
+  "q1:FEMALE > q2:NO > q3:NO > q4:NO > q4a:NO => form",
+]
+`;

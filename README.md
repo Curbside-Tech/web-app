@@ -26,6 +26,12 @@ Vite prints the local development URL in the terminal when the server starts.
 | `npm run build` | Run the TypeScript project build and create the production bundle. |
 | `npm run preview` | Serve the production bundle locally after building. |
 | `npm run lint` | Run Oxlint. |
+| `npm run typecheck` | Type-check the project with `tsc -b`. |
+| `npm test` | Run the Vitest suite once (`npm run test:watch` to watch). |
+
+### Triage tests
+
+`src/data/algorithms.test.ts` checks that every triage answer leads to an existing question or an outcome (`er` / `form`), and snapshots every answer path. If a change to `src/data/algorithms.ts` changes the routing, the snapshot test fails. Check the new paths against the protocol supplied by the clinicians, then update the snapshot with `npx vitest run -u`. Links still waiting on clinical input are listed in `PENDING_CLINICAL_INPUT` in that test file.
 
 ## App routes
 | Path | Page |
