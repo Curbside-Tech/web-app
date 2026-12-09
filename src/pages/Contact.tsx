@@ -2,6 +2,7 @@ import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import { AlertTriangle, ShieldCheck } from '../components/icons';
 import { healthie } from '../config/healthie';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 // No backend: every route goes somewhere a person actually reads. Anything about care
 // goes to the Healthie portal, where clinicians reply; email is for everything else.
@@ -28,6 +29,7 @@ const contactRoutes = [
 ];
 
 export default function Contact() {
+  usePageMeta('Contact us', 'Questions or feedback for Curbside Health? Find the right way to reach our team. For emergencies, call 911.');
 
   return (
     <PageShell>

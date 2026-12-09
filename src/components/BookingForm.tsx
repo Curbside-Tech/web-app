@@ -4,6 +4,7 @@ import { resolveBooking } from '../data/booking';
 import EmergencyBanner from './EmergencyBanner';
 import GlassCard from './GlassCard';
 import PageShell from './layout/PageShell';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 function BookingNotice({ title, message }: { title: string; message: string }) {
   return (
@@ -29,6 +30,14 @@ export default function BookingPage() {
   const treatmentId = searchParams.get('treatment') || state?.treatment?.id || state?.treatmentId;
 
   const route = resolveBooking(treatmentId);
+  usePageMeta(
+    route.kind === 'triage'
+      ? `${route.algorithm.name} check-in`
+      : route.kind === 'coming-soon'
+        ? `${route.treatment.name} (coming soon)`
+        : 'Service not found',
+    'Answer a few short questions to start your private visit with a licensed clinician.',
+  );
 
   return (
     <PageShell>

@@ -6,6 +6,7 @@ import EmergencyBanner from '../components/EmergencyBanner';
 import { CheckCircle, ShieldCheck, AsyncIcon, VideoIcon } from '../components/icons';
 import { healthie } from '../config/healthie';
 import { resolveBooking } from '../data/booking';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 // Organ system services for the section underneath the video
 const organServices = [
@@ -209,6 +210,7 @@ const costTableData = [
 ];
 
 export default function HowItWorks() {
+  usePageMeta('How it works', "From a short online check-in to a clinician's review and a clear next step: see how a Curbside visit works.");
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
 
   return (

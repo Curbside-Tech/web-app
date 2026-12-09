@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import { ShieldCheck, CheckCircle } from '../components/icons';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const comparisons = [
   {
@@ -132,6 +133,7 @@ const visualSections = [
 ];
 
 export default function WhyChooseUs() {
+  usePageMeta('Why Curbside', 'How Curbside compares with a traditional clinic visit: no waiting room, clear flat fees and care from licensed clinicians.');
   return (
     <PageShell>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">

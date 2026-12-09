@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import { ShieldCheck, CheckCircle } from '../components/icons';
-import abdulSattarPhoto from '../assets/team/abdul-sattar.jpeg';
-import sushantKapoorPhoto from '../assets/team/sushant-kapoor.jpeg';
-import jafferAhmadPhoto from '../assets/team/jaffer-ahmad.jpeg';
+import abdulSattarPhoto from '../assets/team/abdul-sattar.webp';
+import sushantKapoorPhoto from '../assets/team/sushant-kapoor.webp';
+import jafferAhmadPhoto from '../assets/team/jaffer-ahmad.webp';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 // Bios are the doctors' own text, supplied by Curbside on 2026-12-05. Keep them verbatim;
 // specialties, tags and `boardCertified` only restate what each bio says.
@@ -88,6 +89,7 @@ const pillars = [
 ];
 
 export default function About() {
+  usePageMeta('About us', 'Meet the physicians behind Curbside Health and why we built a simpler way to get everyday care.');
   return (
     <PageShell>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -190,6 +192,7 @@ export default function About() {
                     src={doctor.image}
                     alt={`Portrait of ${doctor.name}`}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-[center_15%] transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

@@ -6,6 +6,7 @@ import CarePathCard from '../components/CarePathCard';
 import { AsyncIcon, CheckCircle, ShieldCheck, VideoIcon } from '../components/icons';
 import { treatments } from '../data/treatments';
 import { homeFaqTeaser } from '../data/faqs';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const reassurance = ['Licensed clinicians', 'Private by design', 'Care on your schedule'];
 const moments = [
@@ -39,6 +40,7 @@ const carePaths = [
 ];
 
 export default function Home() {
+  usePageMeta(null, 'Start a private online check-in for everyday health concerns like UTIs, respiratory infections and STI screening, reviewed by licensed U.S. clinicians.');
   return (
     <PageShell>
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
