@@ -5,6 +5,7 @@ import GlassCard from '../components/GlassCard';
 import EmergencyBanner from '../components/EmergencyBanner';
 import { CheckCircle, ShieldCheck, AsyncIcon, VideoIcon } from '../components/icons';
 import { healthie } from '../config/healthie';
+import { resolveBooking } from '../data/booking';
 
 // Organ system services for the section underneath the video
 const organServices = [
@@ -220,7 +221,7 @@ export default function HowItWorks() {
         {/* HERO SECTION */}
         <section className="py-14 text-center sm:py-20">
           <span className="section-eyebrow">Clear, Clinician-Led Care</span>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-[-0.045em] text-slate-deep sm:text-6xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-[-0.025em] text-slate-deep sm:text-6xl">
             From first symptom to personalized care plan, <span className="gradient-text">simply.</span>
           </h1>
           <p className="section-subheading mx-auto max-w-2xl">
@@ -388,7 +389,7 @@ export default function HowItWorks() {
             <span className="section-eyebrow">Our Clinical Services</span>
             <h2 className="section-heading">Services highlighted by organ system</h2>
             <p className="section-subheading mx-auto max-w-2xl">
-              Underneath our clinical process, explore the specific anatomical systems we evaluate with dedicated blurbs, committed clinician time, and clear upfront costs.
+              Underneath our clinical process, explore the conditions we care for, how much clinician time each visit includes, and what it costs upfront.
             </p>
           </div>
 
@@ -443,7 +444,7 @@ export default function HowItWorks() {
                     to={`/booking?treatment=${service.treatmentId}`}
                     className="btn-primary w-full text-xs font-bold py-2.5"
                   >
-                    Start {service.condition.split(' ')[0]} Visit <span className="ml-1">→</span>
+                    {resolveBooking(service.treatmentId).kind === 'triage' ? `Start ${service.condition.split(' ')[0]} visit` : 'Coming soon'} <span className="ml-1">→</span>
                   </Link>
                 </div>
               </GlassCard>
@@ -461,7 +462,7 @@ export default function HowItWorks() {
                   Electronic Medical Record Partner
                 </div>
                 <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-deep sm:text-4xl">
-                  Introducing Healthie EMR &amp; Why Sign-Up Is Required
+                  Your secure patient account, powered by Healthie
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
                   Curbside Health is legitimate clinical medicine provided by licensed, board-certified medical doctors. Federal HIPAA guidelines and state medical board regulations strictly mandate that all telehealth visits and prescriptions be documented within an accredited <strong>Electronic Medical Record (EMR)</strong>.
@@ -497,8 +498,8 @@ export default function HowItWorks() {
 
               {/* Visual 3-Step Sign-up Process */}
               <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-md">
-                <h3 className="text-lg font-bold text-slate-deep">How Healthie Sign-Up Fits In</h3>
-                <p className="mt-1 text-xs text-slate-500">Fast, 2-minute registration integrated into your first visit</p>
+                <h3 className="text-lg font-bold text-slate-deep">How your account fits in</h3>
+                <p className="mt-1 text-xs text-slate-500">Part of your first visit, no separate sign-up</p>
 
                 <div className="mt-6 space-y-5">
                   <div className="flex items-start gap-4">
@@ -516,8 +517,8 @@ export default function HowItWorks() {
                       2
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800">Create your secure Healthie patient portal</h4>
-                      <p className="mt-0.5 text-xs text-slate-600">Set up your free account with name, ID verification, and preferred local pharmacy.</p>
+                      <h4 className="text-sm font-bold text-slate-800">Your details go into your secure Healthie record</h4>
+                      <p className="mt-0.5 text-xs text-slate-600">Your answers go securely into Healthie, and you get an email whenever your doctor replies.</p>
                     </div>
                   </div>
 

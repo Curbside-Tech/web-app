@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { Treatment } from '../types';
 import GlassCard from './GlassCard';
-import { AsyncIcon, VideoIcon } from './icons';
+import { AsyncIcon, VideoIcon, ShieldCheck } from './icons';
+import { resolveBooking } from '../data/booking';
 
 interface TreatmentCardProps {
   treatment: Treatment;
@@ -10,6 +11,7 @@ interface TreatmentCardProps {
 export default function TreatmentCard({ treatment }: TreatmentCardProps) {
   const isVideo = treatment.mode === 'video';
   const isSubscription = treatment.mode === 'subscription' || treatment.subscriptionRequired;
+  const isAvailable = resolveBooking(treatment.id).kind === 'triage';
   const careLabels: Record<string, string> = {
     uti: 'Urinary health',
     uri: 'Respiratory care',
@@ -38,7 +40,7 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
         <span className="treatment-card-cover-line" />
         <span className="treatment-card-cover-label">{careLabels[treatment.id] ?? 'Curbside care'}</span>
         <span className="treatment-card-index">{careIndex[treatment.id] ?? '01'}</span>
-        <span className="treatment-card-cover-mark"><i /><i /></span>
+        <span className="treatment-card-cover-mark">{isVideo ? <VideoIcon /> : isSubscription ? <ShieldCheck /> : <AsyncIcon />}</span>
       </div>
       <div className="treatment-card-body flex flex-1 flex-col">
         <div className="treatment-card-top flex items-center justify-between gap-2">
@@ -83,7 +85,7 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
           className="treatment-card-button"
           state={{ treatment }}
         >
-          Start private visit <span aria-hidden="true">→</span>
+          {isAvailable ? 'Start private visit' : 'Coming soon'} <span aria-hidden="true">→</span>
         </Link>
       </div>
     </GlassCard>

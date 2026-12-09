@@ -5,6 +5,7 @@ import EmergencyBanner from '../components/EmergencyBanner';
 import GlassCard from '../components/GlassCard';
 import { AsyncIcon, VideoIcon, CheckCircle, ShieldCheck } from '../components/icons';
 import { treatments } from '../data/treatments';
+import { resolveBooking } from '../data/booking';
 
 export default function GetStarted() {
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'async' | 'video' | 'subscription'>('all');
@@ -27,7 +28,7 @@ export default function GetStarted() {
         {/* HERO SECTION */}
         <section className="py-14 sm:py-20 text-center">
           <span className="section-eyebrow">Get Started</span>
-          <h1 className="mt-4 max-w-3xl mx-auto text-4xl font-extrabold tracking-[-0.045em] text-slate-deep sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl mx-auto text-4xl font-extrabold tracking-[-0.025em] text-slate-deep sm:text-6xl">
             Choose a service. <span className="gradient-text">Care in minutes.</span>
           </h1>
           <p className="section-subheading mx-auto max-w-2xl">
@@ -95,11 +96,11 @@ export default function GetStarted() {
                     </div>
 
                     <div className="text-right">
-                      <span className="text-2xl font-black text-slate-deep tracking-tight">
+                      <span className="whitespace-nowrap text-2xl font-black text-slate-deep tracking-tight">
                         {service.price}
                       </span>
-                      <span className="block text-[10px] font-semibold text-slate-400">
-                        Upfront flat fee
+                      <span className="block whitespace-nowrap text-[10px] font-semibold text-slate-400">
+                        {service.mode === 'subscription' || service.subscriptionRequired ? 'Billed monthly' : 'Flat fee'}
                       </span>
                     </div>
                   </div>
@@ -143,7 +144,7 @@ export default function GetStarted() {
                     state={{ treatment: service }}
                     className="btn-primary w-full text-sm font-bold py-3 flex items-center justify-center gap-2"
                   >
-                    <span>Start {service.name.split(' ')[0]} Check-in</span>
+                    <span>{resolveBooking(service.id).kind === 'triage' ? `Start ${service.name.split(' ')[0]} check-in` : 'Coming soon'}</span>
                     <span>→</span>
                   </Link>
                   <p className="mt-2 text-center text-[11px] text-slate-400">
@@ -179,7 +180,7 @@ export default function GetStarted() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-accent-light font-bold text-teal-accent">2</span>
-                <span>Sign in or create your free Healthie EMR portal</span>
+                <span>Share your details securely, and get an email when your doctor replies</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-accent-light font-bold text-teal-accent">3</span>

@@ -41,7 +41,7 @@ export default function AuthExperience({ children, mode }: AuthExperienceProps) 
               </Link>
               <div className="mt-auto pt-20 lg:pt-0">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.17em] text-[#bae6fd]">{detail.eyebrow}</p>
-                <h1 className="mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-0.055em] sm:text-5xl">{detail.title}</h1>
+                <h1 className="mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-0.025em] sm:text-5xl">{detail.title}</h1>
                 <p className="mt-5 max-w-sm text-base leading-relaxed text-white/72">{detail.copy}</p>
                 <div className="mt-9 space-y-3 border-t border-white/15 pt-7">
                   <p className="flex items-center gap-2 text-sm font-semibold text-white/90"><CheckCircle className="h-4 w-4 text-[#bae6fd]" />Licensed clinicians, always</p>

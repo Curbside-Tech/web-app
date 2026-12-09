@@ -8,7 +8,7 @@ export default function SignIn() {
     <AuthExperience mode="signin">
       <div className="auth-form-shell max-w-md">
         <span className="section-eyebrow">Welcome back</span>
-        <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.055em] text-slate-deep">Your care space<br />is waiting.</h2>
+        <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] text-slate-deep">Your care space<br />is waiting.</h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           Your visits, messages from your clinician and care plans are in your patient portal, provided by our
           medical records partner, Healthie.
