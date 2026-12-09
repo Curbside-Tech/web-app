@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import logoHorizontal from '../../assets/logo-horizontal.png';
+import SiteLogo from '../SiteLogo';
 import ThemeToggle from '../ThemeToggle';
 
 interface NavBarProps {
@@ -35,11 +35,7 @@ export default function NavBar({ onNavigate }: NavBarProps) {
       <nav className="glass-panel mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
         <div className="relative flex items-center justify-between">
           <Link to="/" onClick={closeMenu} className="group flex items-center" aria-label="Curbside Health Home">
-            <img
-              src={logoHorizontal}
-              alt="Curbside Health"
-              className="site-logo h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-            />
+            <SiteLogo className="h-10 sm:h-11" />
           </Link>
 
           <div className="hidden items-center gap-1 md:absolute md:left-1/2 md:-translate-x-1/2 md:flex">

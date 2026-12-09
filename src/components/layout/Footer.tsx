@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import logoHorizontal from '../../assets/logo-horizontal.png';
+import SiteLogo from '../SiteLogo';
 
 const footerLinks = {
   product: [
@@ -25,11 +25,7 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link to="/" className="group inline-flex items-center" aria-label="Curbside Health Home">
-              <img
-                src={logoHorizontal}
-                alt="Curbside Health"
-                className="site-logo h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-              />
+              <SiteLogo className="h-9" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
               Convenient, clinician-led telehealth for everyday health concerns — from the comfort of home.

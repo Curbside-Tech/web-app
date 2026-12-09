@@ -13,7 +13,7 @@ const doctors = [
   {
     name: 'Dr. Abdul Sattar',
     credentials: 'MD',
-    specialty: 'Internal Medicine',
+    specialties: ['Internal Medicine'],
     role: 'Co-Founder & Clinical Physician',
     image: abdulSattarPhoto,
     boardCertified: true,
@@ -26,7 +26,7 @@ const doctors = [
   {
     name: 'Dr. Sushant Kapoor',
     credentials: 'MD',
-    specialty: 'Internal, Emergency & Critical Care Medicine',
+    specialties: ['Internal Medicine', 'Emergency Medicine', 'Critical Care'],
     role: 'Co-Founder & Clinical Physician',
     image: sushantKapoorPhoto,
     boardCertified: true,
@@ -38,7 +38,7 @@ const doctors = [
   {
     name: 'Dr. Jaffer Ahmad',
     credentials: 'MD',
-    specialty: 'Internal Medicine · Hospitalist',
+    specialties: ['Internal Medicine', 'Hospitalist'],
     role: 'Co-Founder & Clinical Physician',
     image: jafferAhmadPhoto,
     boardCertified: false, // not stated in his bio; set to true once confirmed
@@ -198,9 +198,16 @@ export default function About() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="w-fit rounded-full bg-teal-accent-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-accent">
-                    {doctor.specialty}
-                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {doctor.specialties.map((specialty) => (
+                      <span
+                        key={specialty}
+                        className="whitespace-nowrap rounded-full bg-teal-accent-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-accent"
+                      >
+                        {specialty}
+                      </span>
+                    ))}
+                  </div>
                   <h3 className="mt-3 text-xl font-extrabold text-slate-deep">
                     {doctor.name}, <span className="text-teal-accent">{doctor.credentials}</span>
                   </h3>
