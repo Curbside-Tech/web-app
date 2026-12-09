@@ -7,7 +7,7 @@
 - Complete a branching symptom check-in before booking.
 - Continue to an embedded Healthie appointment form for the selected treatment.
 - Explore how care works, FAQs, contact details, and the About, Privacy, and Terms pages.
-- Use responsive sign-in and sign-up screens.
+- Sign in hands off to the Healthie patient portal; patient accounts are created in Healthie when a patient books.
  
 ## Getting started
 Requirements: Node.js and npm.
@@ -26,6 +26,12 @@ Vite prints the local development URL in the terminal when the server starts.
 | `npm run build` | Run the TypeScript project build and create the production bundle. |
 | `npm run preview` | Serve the production bundle locally after building. |
 | `npm run lint` | Run Oxlint. |
+| `npm run typecheck` | Type-check the project with `tsc -b`. |
+| `npm test` | Run the Vitest suite once (`npm run test:watch` to watch). |
+
+### Triage tests
+
+`src/data/algorithms.test.ts` checks that every triage answer leads to an existing question or an outcome (`er` / `form`), and snapshots every answer path. If a change to `src/data/algorithms.ts` changes the routing, the snapshot test fails. Check the new paths against the protocol supplied by the clinicians, then update the snapshot with `npx vitest run -u`. Links still waiting on clinical input are listed in `PENDING_CLINICAL_INPUT` in that test file.
 
 ## App routes
 | Path | Page |
@@ -37,8 +43,8 @@ Vite prints the local development URL in the terminal when the server starts.
 | `/about` | About Curbside Health |
 | `/contact` | Contact |
 | `/faq` | Frequently asked questions |
-| `/sign-in` | Sign-in screen |
-| `/sign-up` | Sign-up screen |
+| `/sign-in` | Hand-off to the Healthie patient portal |
+| `/sign-up` | How patient accounts are created (on first booking) |
 | `/privacy` | Privacy information |
 | `/terms` | Terms |
 
@@ -57,14 +63,16 @@ src/
   components/   Shared UI and layout components
   data/         Treatment, FAQ, and symptom-check-in content
   pages/        Route-level screens
-  utils/        Shared utilities, including validation
+  config/       Healthie settings (VITE_HEALTHIE_* env vars)
   App.tsx       Application routes
   main.tsx      Client entry point
 ```
 
 ## Integration notes
 
-Booking forms are embedded from Healthie staging URLs configured with the treatment data. Replace these with the intended environment's URLs before production use. The app currently contains client-side pages and interactions; connect authentication, data storage, and any production APIs before treating it as a live care service.
+Booking forms and the patient portal link come from one config, [src/config/healthieConfig.ts](src/config/healthieConfig.ts), driven by `VITE_HEALTHIE_*` environment variables (see [.env.example](.env.example)). With no variables set, the app uses the Healthie **staging** account used for testing.
+
+To go live, set all five variables in Vercel for the Production environment, using the production Healthie account's ids, then redeploy. The build fails if a value is invalid, or if the base URL points at another account while any id is left on its staging default. The build log prints which Healthie environment it used. The app currently contains client-side pages and interactions; connect authentication, data storage, and any production APIs before treating it as a live care service.
 
 Currently, two official plugins are available:
 

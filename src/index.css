@@ -6,7 +6,7 @@
   --color-teal-accent-light: #e7f6fd;
   --color-teal-glow: #38bdf8;
   --color-slate-deep: #112b3c;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

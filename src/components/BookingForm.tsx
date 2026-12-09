@@ -1,17 +1,50 @@
-import { useSearchParams, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import DynamicTriage from '../pages/DynamicTriage';
+import { resolveBooking } from '../data/booking';
+import EmergencyBanner from './EmergencyBanner';
+import GlassCard from './GlassCard';
 import PageShell from './layout/PageShell';
+
+function BookingNotice({ title, message }: { title: string; message: string }) {
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
+      <EmergencyBanner />
+      <GlassCard padding="lg" className="mt-8 text-center">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-deep">{title}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{message}</p>
+        <Link to="/get-started" className="btn-primary mt-8 inline-flex px-6 py-3 text-sm">
+          View available services
+        </Link>
+      </GlassCard>
+    </div>
+  );
+}
 
 export default function BookingPage() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
 
-  // Extract treatment ID from query string, router state object, or direct state value
-  const treatmentId =
-    searchParams.get('treatment') ||
-    location.state?.treatment?.id ||
-    location.state?.treatmentId ||
-    'uti'; // Default fallback
+  // Treatment id from the query string, or from router state set by the service cards.
+  const state = location.state as { treatment?: { id?: string }; treatmentId?: string } | null;
+  const treatmentId = searchParams.get('treatment') || state?.treatment?.id || state?.treatmentId;
 
-  return <PageShell><DynamicTriage treatmentId={treatmentId} /></PageShell>;
+  const route = resolveBooking(treatmentId);
+
+  return (
+    <PageShell>
+      {route.kind === 'triage' && <DynamicTriage algorithm={route.algorithm} />}
+      {route.kind === 'coming-soon' && (
+        <BookingNotice
+          title={`${route.treatment.name} is coming soon`}
+          message="Online booking for this service isn't open yet. Please check back soon, or choose another service."
+        />
+      )}
+      {route.kind === 'not-found' && (
+        <BookingNotice
+          title="We couldn't find that service"
+          message="The link you followed doesn't match one of our services. Please choose a service to begin."
+        />
+      )}
+    </PageShell>
+  );
 }

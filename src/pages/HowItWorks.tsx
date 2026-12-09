@@ -4,6 +4,7 @@ import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import EmergencyBanner from '../components/EmergencyBanner';
 import { CheckCircle, ShieldCheck, AsyncIcon, VideoIcon } from '../components/icons';
+import { healthie } from '../config/healthie';
 
 // Organ system services for the section underneath the video
 const organServices = [
@@ -533,7 +534,7 @@ export default function HowItWorks() {
 
                 <div className="mt-6 rounded-xl bg-slate-50 p-3 text-center border border-slate-100">
                   <a
-                    href="https://securestaging.gethealthie.com/users/sign_in"
+                    href={healthie.portalSignInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-bold text-teal-accent hover:underline"

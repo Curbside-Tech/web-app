@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ALGORITHMS } from '../data/algorithms';
+import type { TreatmentAlgorithm } from '../data/algorithms';
+import { healthie } from '../config/healthie';
 
 interface DynamicTriageProps {
-  treatmentId: string;
+  algorithm: TreatmentAlgorithm;
 }
 
 const triagePresentation = {
@@ -22,28 +23,31 @@ const triagePresentation = {
   sti: {
     eyebrow: 'Private sexual health care',
     heading: <>Your care starts<br />privately, here.</>,
-    description: 'Take this at your own pace. Your answers are reviewed discreetly and securely.',
+    description: 'Take this at your own pace. Your answers to these questions aren’t stored or shared.',
     cue: 'Private health check-in',
   },
 };
 
-export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
+export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
   const navigate = useNavigate();
-  const algorithm = ALGORITHMS[treatmentId] || ALGORITHMS.uti;
   const presentation = triagePresentation[algorithm.id as keyof typeof triagePresentation] || triagePresentation.uti;
 
   const [currentStep, setCurrentStep] = useState<string>(algorithm.startQuestionId);
   const [history, setHistory] = useState<string[]>([]);
   const [textInput, setTextInput] = useState('');
 
-  // Reset steps when treatmentId changes
+  // Reset steps when the service changes
   useEffect(() => {
     setCurrentStep(algorithm.startQuestionId);
     setHistory([]);
     setTextInput('');
-  }, [treatmentId, algorithm]);
+  }, [algorithm]);
 
   const currentQuestion = algorithm.questions[currentStep];
+  const bookingUrl = healthie.bookingEmbedUrl(algorithm.id);
+  // A step that points at a question that doesn't exist must never render a blank card.
+  const isMissingStep =
+    currentStep !== 'er' && currentStep !== 'form' && !Object.hasOwn(algorithm.questions, currentStep);
 
   // Navigate to next question step and push previous step to history
   const handleNextStep = (nextStep: string) => {
@@ -120,7 +124,7 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
             <li><b>02</b><span>Appointment details</span></li>
             <li><b>03</b><span>Clinician review</span></li>
           </ol>
-          <small>Private and encrypted</small>
+          <small>Private by design</small>
         </aside>
         <div className="triage-main">
           <div className="triage-progress-track">
@@ -139,6 +143,23 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
               {currentStep === 'er' || currentStep === 'form' ? 'Complete' : `Step ${history.length + 1}`}
             </span>
           </div>
+
+          {isMissingStep && (
+            <div className="triage-emergency" role="alert">
+              <div className="triage-emergency-icon">!</div>
+              <span>We can&apos;t continue online</span>
+              <h3>This check-in couldn&apos;t be completed</h3>
+              <p>
+                We weren&apos;t able to finish this check-in online. Please contact us at{' '}
+                <a href="mailto:support@curbsidehealth.com" className="underline">support@curbsidehealth.com</a>{' '}
+                to arrange care. If you are experiencing a medical emergency, call{' '}
+                <a href="tel:911" className="font-bold underline">911</a> or go to your nearest emergency room.
+              </p>
+              <button onClick={handleGoBack} className="triage-secondary-button">
+                Go back
+              </button>
+            </div>
+          )}
 
           {currentStep === 'er' && (
             <div className="triage-emergency">
@@ -172,37 +193,38 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
               </div>
 
               <div className="triage-embed-frame">
-                <iframe
-                  key={algorithm.healthieUrl}
-                  src={algorithm.healthieUrl}
-                  style={{ width: '100%', height: '100%', minHeight: '620px', border: 'none' }}
-                  title={`${algorithm.name} Booking Form`}
-                />
+                {bookingUrl ? (
+                  <iframe
+                    key={bookingUrl}
+                    src={bookingUrl}
+                    style={{ width: '100%', height: '100%', minHeight: '620px', border: 'none' }}
+                    title={`${algorithm.name} Booking Form`}
+                  />
+                ) : (
+                  <p className="p-6 text-sm text-slate-600">
+                    Online booking for this service isn&apos;t available right now. Please contact{' '}
+                    <a href="mailto:support@curbsidehealth.com" className="underline">support@curbsidehealth.com</a>.
+                  </p>
+                )}
               </div>
 
               <div className="triage-post-form">
-                <p>Finished submitting your form?</p>
+                <p>Finished submitting your form? Check your email for next steps from your patient portal.</p>
                 <div>
                   <a
-                    href="https://securestaging.gethealthie.com/users/sign_in"
+                    href={healthie.portalSignInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="triage-primary-button"
                   >
                     Sign In to Portal
                   </a>
-                  <button
-                    onClick={() => navigate('/sign-up', { state: { treatmentId } })}
-                    className="triage-secondary-button"
-                  >
-                    Create Account
-                  </button>
                 </div>
               </div>
             </div>
           )}
 
-          {currentStep !== 'er' && currentStep !== 'form' && currentQuestion && (
+          {currentStep !== 'er' && currentStep !== 'form' && !isMissingStep && (
             <div className="triage-question-state">
               <div className="triage-question-number">{String(history.length + 1).padStart(2, '0')}</div>
               <h3>
@@ -263,7 +285,7 @@ export default function DynamicTriage({ treatmentId }: DynamicTriageProps) {
           </div>
         </div>
       </section>
-      <p className="triage-privacy">⌁ Your answers are private, encrypted, and reviewed securely.</p>
+      <p className="triage-privacy">⌁ Your answers to these questions stay on this device and aren’t stored. Booking details are sent securely to our medical records partner, Healthie.</p>
       </div>
     </main>
   );

@@ -13,6 +13,7 @@ import HowItWorks from './pages/HowItWorks';
 import Treatments from './pages/Treatments';
 import GetStarted from './pages/GetStarted';
 import BookingForm from './components/BookingForm';
+import NotFound from './pages/NotFound';
 
 function RouteScrollManager() {
   const { pathname, hash } = useLocation();
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/sign-in" element={<SignIn />} />
         <Route path="/sign-up" element={<SignUp />} />
         <Route path="/booking" element={<BookingForm />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

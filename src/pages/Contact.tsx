@@ -1,62 +1,33 @@
-import { useState, type FormEvent } from 'react';
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
-import { AlertTriangle, CheckCircle, ShieldCheck } from '../components/icons';
-import type { ContactFormState, FormErrors } from '../types';
+import { AlertTriangle, ShieldCheck } from '../components/icons';
+import { healthie } from '../config/healthie';
 
-const initialState: ContactFormState = {
-  name: '',
-  email: '',
-  phone: '',
-  category: 'feedback',
-  visitReference: '',
-  message: '',
-  followUp: 'email',
-};
-
-function validate(values: ContactFormState): FormErrors<ContactFormState> {
-  const errors: FormErrors<ContactFormState> = {};
-
-  if (!values.name.trim()) {
-    errors.name = 'Please provide your name';
-  }
-
-  if (!values.email.trim()) {
-    errors.email = 'Please provide your email address';
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = 'Please enter a valid email address';
-  }
-
-  if (!values.message.trim()) {
-    errors.message = 'Please share your feedback or concern';
-  } else if (values.message.trim().length < 10) {
-    errors.message = 'Please provide at least 10 characters so we can understand your message';
-  }
-
-  return errors;
-}
+// No backend: every route goes somewhere a person actually reads. Anything about care
+// goes to the Healthie portal, where clinicians reply; email is for everything else.
+const contactRoutes = [
+  {
+    title: 'Questions about a visit or your care',
+    description:
+      'Message your care team securely in your patient portal. Your clinician replies there and you get an email notification.',
+    action: 'Sign in to your patient portal',
+    href: healthie.portalSignInUrl,
+  },
+  {
+    title: 'Patient concern or feedback',
+    description: 'Tell us what went well or what we should improve. Our clinical leadership team reads every message.',
+    action: 'Email feedback@curbsidehealth.com',
+    href: 'mailto:feedback@curbsidehealth.com?subject=Patient%20feedback',
+  },
+  {
+    title: 'Billing, receipts or general support',
+    description: 'Questions about payments, receipts or using our website.',
+    action: 'Email support@curbsidehealth.com',
+    href: 'mailto:support@curbsidehealth.com?subject=Support%20request',
+  },
+];
 
 export default function Contact() {
-  const [form, setForm] = useState<ContactFormState>(initialState);
-  const [errors, setErrors] = useState<FormErrors<ContactFormState>>({});
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (field: keyof ContactFormState, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
-    }
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const validationErrors = validate(form);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    setSubmitted(true);
-  };
 
   return (
     <PageShell>
@@ -116,186 +87,30 @@ export default function Contact() {
             </GlassCard>
           </div>
 
-          {/* MAIN FORM AREA (3 COLS) */}
+          {/* HOW TO REACH US (3 COLS) */}
           <GlassCard padding="lg" className="lg:col-span-3">
-            {submitted ? (
-              <div className="py-12 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-accent-light text-teal-accent mb-4">
-                  <CheckCircle className="h-8 w-8" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-deep">Thank You for Your Feedback</h3>
-                <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-                  Your message has been received. Our clinical leadership team reviews all submissions. If you requested a reply, we will follow up with you within one business day at <strong>{form.email}</strong>.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setForm(initialState);
-                  }}
-                  className="btn-secondary mt-6 text-xs"
+            <h2 className="text-lg font-bold text-slate-deep">How to reach us</h2>
+            <div className="mt-5 space-y-3">
+              {contactRoutes.map((route) => (
+                <a
+                  key={route.title}
+                  href={route.href}
+                  className="block rounded-xl border border-slate-200 bg-white/60 p-4 transition-all hover:border-teal-accent hover:bg-white"
                 >
-                  Submit Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate>
-                {/* CATEGORY / REASON SELECTOR */}
-                <div className="mb-5">
-                  <label className="form-label font-bold text-slate-800">
-                    What is the nature of your message?
-                  </label>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 mt-2">
-                    {[
-                      { id: 'feedback', label: '💬 General Feedback / Suggestion' },
-                      { id: 'concern', label: '⚠️ Patient Concern / Care Issue' },
-                      { id: 'question', label: '❓ Visit or Healthie EMR Question' },
-                      { id: 'billing', label: '💳 Receipt or Billing Question' },
-                    ].map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => handleChange('category', cat.id)}
-                        className={`rounded-xl border p-2.5 text-left text-xs font-semibold transition-all ${
-                          form.category === cat.id
-                            ? 'border-teal-accent bg-[#e7f6fd] text-teal-accent shadow-xs'
-                            : 'border-slate-200 bg-white/60 text-slate-700 hover:bg-white'
-                        }`}
-                      >
-                        {cat.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 mb-4">
-                  <div>
-                    <label htmlFor="contact-name" className="form-label">
-                      Your Name <span className="text-rose-500">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      className="form-input"
-                      placeholder="Jane Doe"
-                      value={form.name}
-                      onChange={(e) => handleChange('name', e.target.value)}
-                      aria-invalid={!!errors.name}
-                    />
-                    {errors.name && <p className="form-error">{errors.name}</p>}
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="form-label">
-                      Email Address <span className="text-rose-500">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      className="form-input"
-                      placeholder="jane@example.com"
-                      value={form.email}
-                      onChange={(e) => handleChange('email', e.target.value)}
-                      aria-invalid={!!errors.email}
-                    />
-                    {errors.email && <p className="form-error">{errors.email}</p>}
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 mb-4">
-                  <div>
-                    <label htmlFor="contact-phone" className="form-label">
-                      Phone Number <span className="text-slate-400 font-normal">(Optional)</span>
-                    </label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      className="form-input"
-                      placeholder="(555) 000-0000"
-                      value={form.phone || ''}
-                      onChange={(e) => handleChange('phone', e.target.value)}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-ref" className="form-label">
-                      Visit or Service Ref <span className="text-slate-400 font-normal">(Optional)</span>
-                    </label>
-                    <input
-                      id="contact-ref"
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. UTI visit on Tuesday"
-                      value={form.visitReference || ''}
-                      onChange={(e) => handleChange('visitReference', e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="mb-4">
-                  <label htmlFor="contact-message" className="form-label">
-                    Your Feedback or Concern <span className="text-rose-500">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={5}
-                    className="form-input resize-none"
-                    placeholder={
-                      form.category === 'concern'
-                        ? 'Please describe the issue or concern you experienced. What happened, and how can we make it right?'
-                        : 'Share your thoughts, suggestions, or feedback on your Curbside experience...'
-                    }
-                    value={form.message}
-                    onChange={(e) => handleChange('message', e.target.value)}
-                    aria-invalid={!!errors.message}
-                  />
-                  {errors.message && <p className="form-error">{errors.message}</p>}
-                </div>
-
-                {/* FOLLOW UP PREFERENCE */}
-                <div className="mb-6 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5">
-                  <span className="block text-xs font-bold text-slate-700 mb-2">
-                    How would you like us to respond?
-                  </span>
-                  <div className="flex flex-wrap gap-4 text-xs text-slate-700">
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="followUp"
-                        checked={form.followUp === 'email'}
-                        onChange={() => handleChange('followUp', 'email')}
-                        className="text-teal-accent"
-                      />
-                      <span>Reply via Email</span>
-                    </label>
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="followUp"
-                        checked={form.followUp === 'phone'}
-                        onChange={() => handleChange('followUp', 'phone')}
-                        className="text-teal-accent"
-                      />
-                      <span>Phone Call if possible</span>
-                    </label>
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="followUp"
-                        checked={form.followUp === 'none'}
-                        onChange={() => handleChange('followUp', 'none')}
-                        className="text-teal-accent"
-                      />
-                      <span>Feedback only (no response needed)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <button type="submit" className="btn-primary w-full text-sm font-bold py-3">
-                  Submit Feedback or Concern
-                </button>
-              </form>
-            )}
+                  <p className="text-sm font-bold text-slate-800">{route.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{route.description}</p>
+                  <span className="mt-2 inline-block text-xs font-bold text-teal-accent">{route.action} →</span>
+                </a>
+              ))}
+            </div>
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 text-xs leading-relaxed text-slate-700">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-accent" />
+              <p>
+                <strong>Please don&apos;t include health details in email.</strong> Email isn&apos;t a secure channel for
+                medical information. For anything about your symptoms, treatment or a visit, message your care team in
+                the patient portal.
+              </p>
+            </div>
           </GlassCard>
         </div>
       </div>
