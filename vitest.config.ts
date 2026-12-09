@@ -6,6 +6,6 @@ process.env.TZ = 'America/New_York';
 
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

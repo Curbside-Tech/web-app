@@ -23,7 +23,7 @@ const triagePresentation = {
   sti: {
     eyebrow: 'Private sexual health care',
     heading: <>Your care starts<br />privately, here.</>,
-    description: 'Take this at your own pace. Your answers are reviewed discreetly and securely.',
+    description: 'Take this at your own pace. Your answers to these questions aren’t stored or shared.',
     cue: 'Private health check-in',
   },
 };
@@ -124,7 +124,7 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
             <li><b>02</b><span>Appointment details</span></li>
             <li><b>03</b><span>Clinician review</span></li>
           </ol>
-          <small>Private and encrypted</small>
+          <small>Private by design</small>
         </aside>
         <div className="triage-main">
           <div className="triage-progress-track">
@@ -209,7 +209,7 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
               </div>
 
               <div className="triage-post-form">
-                <p>Finished submitting your form?</p>
+                <p>Finished submitting your form? Check your email for next steps from your patient portal.</p>
                 <div>
                   <a
                     href={healthie.portalSignInUrl}
@@ -219,12 +219,6 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
                   >
                     Sign In to Portal
                   </a>
-                  <button
-                    onClick={() => navigate('/sign-up', { state: { treatmentId: algorithm.id } })}
-                    className="triage-secondary-button"
-                  >
-                    Create Account
-                  </button>
                 </div>
               </div>
             </div>
@@ -291,7 +285,7 @@ export default function DynamicTriage({ algorithm }: DynamicTriageProps) {
           </div>
         </div>
       </section>
-      <p className="triage-privacy">⌁ Your answers are private, encrypted, and reviewed securely.</p>
+      <p className="triage-privacy">⌁ Your answers to these questions stay on this device and aren’t stored. Booking details are sent securely to our medical records partner, Healthie.</p>
       </div>
     </main>
   );
