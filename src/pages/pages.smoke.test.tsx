@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import BookingPage from '../components/BookingForm';
 import { healthie } from '../config/healthie';
 import Contact from './Contact';
+import NotFound from './NotFound';
 import SignIn from './SignIn';
 import SignUp from './SignUp';
 
@@ -64,3 +65,12 @@ describe('/booking', () => {
     expect(html).not.toContain('Are you male or female?');
   });
 });
+
+describe('unknown pages', () => {
+  it('show a 404 page with a way back instead of an empty screen', () => {
+    const html = render(<NotFound />, '/no-such-page');
+    expect(html).toContain('Page not found');
+    expect(html).toContain('href="/"');
+  });
+});
+
