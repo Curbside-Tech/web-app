@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import AuthExperience from '../components/layout/AuthExperience';
 import EmergencyBanner from '../components/EmergencyBanner';
 import { healthie } from '../config/healthie';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 // Patient accounts are created in Healthie when a patient books, not on this site.
 // This page explains that flow instead of collecting personal details it couldn't store.
@@ -13,6 +14,7 @@ const steps = [
 ];
 
 export default function SignUp() {
+  usePageMeta('Create your account', 'Set up your secure Curbside Health patient account.');
   return (
     <AuthExperience mode="signup">
       <div className="auth-form-shell auth-form-shell--signup max-w-xl">

@@ -4,8 +4,10 @@ import { faqs } from '../data/faqs';
 import { Link } from 'react-router-dom';
 import GlassCard from '../components/GlassCard';
 import { ShieldCheck } from '../components/icons';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Faq() {
+  usePageMeta('FAQ', 'Answers to common questions about Curbside Health visits, prescriptions, pricing and privacy.');
   return (
     <PageShell>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">

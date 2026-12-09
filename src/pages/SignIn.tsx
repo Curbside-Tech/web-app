@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import AuthExperience from '../components/layout/AuthExperience';
 import { healthie } from '../config/healthie';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 // Patient accounts live in Healthie, so signing in hands off to the Healthie patient portal.
 export default function SignIn() {
+  usePageMeta('Sign in', 'Sign in to your secure Curbside Health patient portal.');
   return (
     <AuthExperience mode="signin">
       <div className="auth-form-shell max-w-md">

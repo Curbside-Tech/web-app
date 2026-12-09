@@ -6,8 +6,10 @@ import GlassCard from '../components/GlassCard';
 import { AsyncIcon, VideoIcon, CheckCircle, ShieldCheck } from '../components/icons';
 import { treatments } from '../data/treatments';
 import { resolveBooking } from '../data/booking';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function GetStarted() {
+  usePageMeta('Services & pricing', 'Choose a service and see the flat fee upfront: UTI, respiratory infection and STI check-ins, video visits and ongoing care.');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'async' | 'video' | 'subscription'>('all');
 
   const filteredTreatments = treatments.filter((item) => {

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import GlassCard from '../components/GlassCard';
 import PageShell from '../components/layout/PageShell';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function NotFound() {
+  usePageMeta('Page not found', "The page you're looking for doesn't exist.");
   return (
     <PageShell>
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">

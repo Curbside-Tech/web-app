@@ -82,9 +82,9 @@ describe('about page', () => {
     expect(html).toContain('board-certified internal medicine physician with 15 years of clinical experience');
     expect(html).toContain('Emergency Medicine, and Critical Care Medicine');
     expect(html).toContain('Dr. Jaffer Nooralam Ahmad is an internal medicine physician and hospitalist');
-    expect(html).toMatch(/src="[^"]*abdul-sattar[^"]*\.jpeg"/);
-    expect(html).toMatch(/src="[^"]*sushant-kapoor[^"]*\.jpeg"/);
-    expect(html).toMatch(/src="[^"]*jaffer-ahmad[^"]*\.jpeg"/);
+    expect(html).toMatch(/src="[^"]*abdul-sattar[^"]*\.webp"/);
+    expect(html).toMatch(/src="[^"]*sushant-kapoor[^"]*\.webp"/);
+    expect(html).toMatch(/src="[^"]*jaffer-ahmad[^"]*\.webp"/);
     expect(html).not.toContain('unsplash');
   });
 

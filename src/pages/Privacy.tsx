@@ -1,5 +1,6 @@
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const sections = [
   {
@@ -55,6 +56,7 @@ const sections = [
 ];
 
 export default function Privacy() {
+  usePageMeta('Privacy Policy', 'How Curbside Health handles and protects your information.');
   return (
     <PageShell>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">

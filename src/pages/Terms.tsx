@@ -1,8 +1,10 @@
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import { termsSections } from '../data/terms';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Terms() {
+  usePageMeta('Terms & Conditions', 'The terms that apply when you use Curbside Health.');
   return (
     <PageShell>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
