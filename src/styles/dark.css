@@ -97,13 +97,6 @@ html.dark .hero-button { background: #bae6fd; color: #103a55; }
 html.dark .hero-button:hover { background: #e0f7ff; }
 html.dark .hero-note { background: #bae6fd; color: #103a55; }
 
-/* Logo artwork is dark navy: give it a light backing chip in dark mode. */
-html.dark .site-logo {
-  border-radius: 0.85rem;
-  background: rgba(244, 251, 255, 0.94);
-  padding: 0.2rem 0.55rem;
-}
-
 /* Third-party embeds (Healthie) render light; frame them so they sit well. */
 html.dark iframe {
   background: #fff;
