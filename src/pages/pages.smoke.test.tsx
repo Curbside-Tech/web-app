@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import BookingPage from '../components/BookingForm';
 import { healthie } from '../config/healthie';
+import About from './About';
 import Contact from './Contact';
 import NotFound from './NotFound';
 import SignIn from './SignIn';
@@ -74,3 +75,20 @@ describe('unknown pages', () => {
   });
 });
 
+describe('about page', () => {
+  const html = render(<About />, '/about');
+
+  it('shows the doctors’ own bios and local photos, with no stock images', () => {
+    expect(html).toContain('board-certified internal medicine physician with 15 years of clinical experience');
+    expect(html).toContain('Emergency Medicine, and Critical Care Medicine');
+    expect(html).toContain('Dr. Jaffer Nooralam Ahmad is an internal medicine physician and hospitalist');
+    expect(html).toMatch(/src="[^"]*abdul-sattar[^"]*\.jpeg"/);
+    expect(html).toMatch(/src="[^"]*sushant-kapoor[^"]*\.jpeg"/);
+    expect(html).toMatch(/src="[^"]*jaffer-ahmad[^"]*\.jpeg"/);
+    expect(html).not.toContain('unsplash');
+  });
+
+  it('shows "Board Certified" only for doctors whose bio says so', () => {
+    expect(html.match(/>Board Certified</g)).toHaveLength(2);
+  });
+});

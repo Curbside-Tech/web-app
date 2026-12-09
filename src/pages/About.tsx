@@ -2,40 +2,49 @@ import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 import GlassCard from '../components/GlassCard';
 import { ShieldCheck, CheckCircle } from '../components/icons';
+import abdulSattarPhoto from '../assets/team/abdul-sattar.jpeg';
+import sushantKapoorPhoto from '../assets/team/sushant-kapoor.jpeg';
+import jafferAhmadPhoto from '../assets/team/jaffer-ahmad.jpeg';
 
+// Bios are the doctors' own text, supplied by Curbside on 2026-12-05. Keep them verbatim;
+// specialties, tags and `boardCertified` only restate what each bio says.
 const doctors = [
   {
     name: 'Dr. Abdul Sattar',
     credentials: 'MD',
-    specialty: 'Family Medicine',
+    specialty: 'Internal Medicine',
     role: 'Co-Founder & Clinical Physician',
-    image:
-      'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Dr. Abdul Sattar focuses on preventive healthcare, acute illness triage, and patient-centered treatment planning. He believes clinical care should be accessible the moment symptoms arise, without clinic delays.',
-    badges: ['Family Medicine', 'Preventive Care', 'Acute Triage'],
+    image: abdulSattarPhoto,
+    boardCertified: true,
+    bio: [
+      'Dr. Abdul Sattar is a board-certified internal medicine physician with 15 years of clinical experience. He provides comprehensive, patient-centered care to multicultural and multiethnic patient populations.',
+      'Dr. Sattar is committed to compassionate, respectful, and individualized medical care. He tailors his approach to each patient’s unique needs.',
+    ],
+    badges: ['Internal Medicine', '15 Years of Experience', 'Patient-Centered Care'],
   },
   {
     name: 'Dr. Sushant Kapoor',
     credentials: 'MD',
-    specialty: 'Internal Medicine',
+    specialty: 'Internal, Emergency & Critical Care Medicine',
     role: 'Co-Founder & Clinical Physician',
-    image:
-      'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Dr. Sushant Kapoor helps patients navigate everyday medical concerns and chronic wellness with an unhurried, evidence-based approach. He emphasizes clear communication and straightforward next steps.',
-    badges: ['Internal Medicine', 'Diagnostic Review', 'Evidence-Based Care'],
+    image: sushantKapoorPhoto,
+    boardCertified: true,
+    bio: [
+      'Dr. Kapoor is a board-certified physician in Internal Medicine, Emergency Medicine, and Critical Care Medicine, with a deep commitment to making healthcare better for the patients and communities he serves. His clinical experience spans the full spectrum of care, from urgent care centers and emergency departments to hospital wards and intensive care units. Working across these settings has given him a unique appreciation for the needs and experiences of patients, along with the importance of efficient, evidence-based, and protocol-driven clinical care. Through Curbside Health, he hopes to combine these perspectives to help make excellent healthcare more accessible, efficient, affordable, and patient-centered.',
+    ],
+    badges: ['Internal Medicine', 'Emergency Medicine', 'Critical Care Medicine'],
   },
   {
     name: 'Dr. Jaffer Ahmad',
     credentials: 'MD',
-    specialty: 'General Practice',
+    specialty: 'Internal Medicine · Hospitalist',
     role: 'Co-Founder & Clinical Physician',
-    image:
-      'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Dr. Jaffer Ahmad provides thoughtful, personalized care for acute infections and ongoing primary health concerns, ensuring every patient leaves with an actionable care plan and pharmacy coordination.',
-    badges: ['General Practice', 'Infection Triage', 'Patient Continuity'],
+    image: jafferAhmadPhoto,
+    boardCertified: false, // not stated in his bio; set to true once confirmed
+    bio: [
+      'Dr. Jaffer Nooralam Ahmad is an internal medicine physician and hospitalist with 8 years of experience caring for adults in complex clinical settings. He has treated acutely and chronically ill patients in the hospital and has taught and mentored residents. His approach is evidence-based, thorough, and centered on clear communication. He is dedicated to bringing stellar, direct healthcare to underserved and rural communities, where access to a physician can be hard to find. Through Curbside Health, Dr. Ahmad uses telehealth to deliver compassionate, personal care wherever his patients live.',
+    ],
+    badges: ['Internal Medicine', 'Hospitalist', '8 Years of Experience'],
   },
 ];
 
@@ -175,30 +184,34 @@ export default function About() {
                 accent
                 className="group flex flex-col overflow-hidden"
               >
-                <div className="relative h-72 w-full overflow-hidden bg-slate-100">
+                {/* Photo only: no text over the doctors' faces. */}
+                <div className="aspect-[4/5] max-h-[30rem] w-full overflow-hidden bg-slate-100">
                   <img
                     src={doctor.image}
-                    alt={doctor.name}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    alt={`Portrait of ${doctor.name}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-[center_15%] transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/20 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="rounded-full border border-white/40 bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                      {doctor.specialty}
-                    </span>
-                    <h3 className="mt-2 text-xl font-extrabold text-white">
-                      {doctor.name}, <span className="text-teal-glow">{doctor.credentials}</span>
-                    </h3>
-                    <p className="text-xs font-semibold text-white/80">{doctor.role}</p>
-                  </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-sm leading-relaxed text-slate-600">
-                    {doctor.description}
-                  </p>
+                  <span className="w-fit rounded-full bg-teal-accent-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-accent">
+                    {doctor.specialty}
+                  </span>
+                  <h3 className="mt-3 text-xl font-extrabold text-slate-deep">
+                    {doctor.name}, <span className="text-teal-accent">{doctor.credentials}</span>
+                  </h3>
+                  <p className="text-xs font-semibold text-slate-500">{doctor.role}</p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                  <div className="mb-5 mt-4 space-y-3">
+                    {doctor.bio.map((paragraph) => (
+                      <p key={paragraph.slice(0, 40)} className="text-sm leading-relaxed text-slate-600">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
                     {doctor.badges.map((badge) => (
                       <span
                         key={badge}
@@ -209,8 +222,8 @@ export default function About() {
                     ))}
                   </div>
 
-                  <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                    <span>Board Certified</span>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+                    <span>{doctor.boardCertified ? 'Board Certified' : ''}</span>
                     <span className="font-semibold text-teal-accent">U.S. Licensed</span>
                   </div>
                 </div>
