@@ -17,7 +17,7 @@ export default function SignUp() {
     <AuthExperience mode="signup">
       <div className="auth-form-shell auth-form-shell--signup max-w-xl">
         <span className="section-eyebrow">Get started</span>
-        <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.055em] text-slate-deep">Your account starts<br />with your first visit.</h2>
+        <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] text-slate-deep">Your account starts<br />with your first visit.</h2>
         <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600">
           There&apos;s no separate sign-up. Your secure patient account is created when you book your first visit.
         </p>

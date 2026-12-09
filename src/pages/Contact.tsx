@@ -45,7 +45,7 @@ export default function Contact() {
         <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-900 flex items-start gap-3">
           <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <strong className="font-bold">Medical Emergency Notice:</strong> This feedback form is not monitored for real-time medical emergencies or acute clinical questions. If you are experiencing chest pain, difficulty breathing, severe bleeding, or any medical emergency, please call <strong>911</strong> or visit the nearest emergency department immediately.
+            <strong className="font-bold">Medical Emergency Notice:</strong> These channels are not monitored for real-time medical emergencies or acute clinical questions. If you are experiencing chest pain, difficulty breathing, severe bleeding, or any medical emergency, please call <strong>911</strong> or visit the nearest emergency department immediately.
           </div>
         </div>
 

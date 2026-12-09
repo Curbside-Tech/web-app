@@ -169,7 +169,7 @@ export default function About() {
         <section className="mt-20">
           <div className="text-center">
             <span className="section-eyebrow">Our Leadership &amp; Clinicians</span>
-            <h2 className="section-heading">Our profiles and pictures</h2>
+            <h2 className="section-heading">Meet our physicians</h2>
             <p className="section-subheading mx-auto max-w-2xl">
               Meet the licensed, board-certified clinicians behind Curbside Health.
             </p>
