@@ -117,7 +117,7 @@ export default function About() {
                   As practicing physicians, we routinely witnessed patients delaying care for common, highly treatable conditions — such as urinary tract infections, respiratory symptoms, and intimate health concerns — simply because getting a standard doctor&apos;s appointment took days or required hours in a germ-filled urgent care waiting room.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  We built <strong>Curbside Health</strong> to bridge that gap. By combining intelligent asynchronous intakes and secure video consultations with accredited Electronic Medical Records (EMR), we deliver board-certified medical attention directly to patients on their terms.
+                  We built <strong>Curbside Health</strong> to bridge that gap. By combining simple online check-ins and secure video consultations with accredited Electronic Medical Records (EMR), we deliver board-certified medical attention directly to patients on their terms.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
@@ -125,7 +125,7 @@ export default function About() {
                     <CheckCircle className="h-4 w-4 text-teal-accent" /> Board-certified U.S. physicians
                   </span>
                   <span className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Safe clinical triage algorithms
+                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Doctor-designed safety questions
                   </span>
                   <span className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-teal-accent" /> Prescriptions sent directly to pharmacy
