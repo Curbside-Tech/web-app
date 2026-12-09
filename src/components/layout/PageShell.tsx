@@ -8,9 +8,9 @@ interface PageShellProps {
 
 function LiquidBlobs() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+    <div aria-hidden="true" className="ambient-backdrop pointer-events-none fixed inset-0 overflow-hidden">
       {/* Mesh gradient base */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_5%_0%,rgba(186,230,253,0.58)_0%,transparent_43%),radial-gradient(ellipse_at_98%_18%,rgba(224,247,255,0.6)_0%,transparent_38%),radial-gradient(ellipse_at_50%_100%,rgba(207,238,253,0.45)_0%,transparent_48%)]" />
+      <div className="ambient-mesh absolute inset-0 bg-[radial-gradient(ellipse_at_5%_0%,rgba(186,230,253,0.58)_0%,transparent_43%),radial-gradient(ellipse_at_98%_18%,rgba(224,247,255,0.6)_0%,transparent_38%),radial-gradient(ellipse_at_50%_100%,rgba(207,238,253,0.45)_0%,transparent_48%)]" />
 
       {/* Floating blobs */}
       <div className="animate-blob absolute -left-20 top-16 h-[28rem] w-[28rem] rounded-full bg-[#c8effb]/45 blur-3xl" />

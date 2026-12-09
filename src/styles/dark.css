@@ -1,0 +1,124 @@
+/*
+ * Dark theme — hand-tuned layer.
+ *
+ * Applied when <html> has the `dark` class (set by public/theme-init.js before
+ * first paint, and by the theme toggle in the nav). Most colours come from
+ * dark.generated.css; this file holds the palette remap and the few places
+ * where the automatic mapping needs a human decision.
+ */
+
+html.dark {
+  color-scheme: dark;
+
+  /* Page and glass surfaces */
+  --glass-bg: rgba(21, 33, 42, 0.72);
+  --glass-bg-hover: rgba(26, 41, 52, 0.86);
+  --glass-border: rgba(125, 211, 252, 0.1);
+  --glass-border-subtle: rgba(125, 211, 252, 0.14);
+  --glass-shadow: 0 15px 40px rgba(0, 0, 0, 0.28), 0 2px 5px rgba(0, 0, 0, 0.18);
+  --glass-shadow-hover: 0 24px 55px rgba(0, 0, 0, 0.38), 0 8px 18px rgba(14, 165, 233, 0.12);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Brand: on dark, accent text needs a lighter blue. Fills keep the original
+     blue (see .bg-teal-accent below) so white button text stays readable. */
+  --color-teal-accent: #5cc3ee;
+  --color-teal-accent-hover: #8ad6f5;
+  --color-teal-accent-light: #133446;
+  --color-slate-deep: #e8f3f9;
+
+  /* Slate is used for both text (500–900) and surfaces/lines (50–200);
+     flipping the scale keeps both roles working. */
+  --color-slate-50: #12212b;
+  --color-slate-100: #1a2b37;
+  --color-slate-200: #243847;
+  --color-slate-300: #cbd5e1; /* only used as text on the dark video block */
+  --color-slate-400: #7d93a3;
+  --color-slate-500: #94a9b8;
+  --color-slate-600: #aebfcc;
+  --color-slate-700: #c3d1dc;
+  --color-slate-800: #dae5ed;
+  --color-slate-900: #edf3f7;
+  --color-slate-950: #0a141b;
+
+  /* Coloured chips (service badges, notices) */
+  --color-sky-100: #12384c;
+  --color-sky-200: #174560;
+  --color-sky-700: #8fd8f7;
+  --color-violet-100: #2a2350;
+  --color-violet-700: #c9bcfd;
+  --color-amber-50: #2a2010;
+  --color-amber-100: #33270f;
+  --color-amber-200: #5a4413;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-orange-50: #2a1a10;
+  --color-rose-100: #3b1620;
+  --color-rose-600: #fda4af;
+  --color-red-600: #fca5a5;
+}
+
+html.dark body,
+html.dark .bg-\[\#f4fbff\] {
+  background: #0a161e;
+}
+
+/* Background glow: deep blue light instead of the pale mesh. */
+html.dark .ambient-mesh {
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(14, 116, 170, 0.24), transparent 43%),
+    radial-gradient(ellipse at 98% 18%, rgba(56, 189, 248, 0.1), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(14, 116, 170, 0.16), transparent 48%);
+}
+
+html.dark ::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: #fff;
+}
+
+/* Brand-blue fills keep the light-theme blue so white text stays readable. */
+html.dark .bg-teal-accent { background-color: #0b6e9d; }
+html.dark .hover\:bg-teal-accent-hover:hover { background-color: #0e82b8; }
+html.dark .bg-slate-deep { background-color: #102c3d; box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.12); }
+
+/* The video block is dark by design in both themes: keep its slate gradient dark. */
+html.dark .from-slate-900 { --tw-gradient-from: #0f172a; }
+html.dark .via-slate-800 { --tw-gradient-via: #1e293b; }
+html.dark .via-slate-900\/80 { --tw-gradient-via: rgba(15, 23, 42, 0.8); }
+
+/* Gradient headline text: lighter blues so it reads on a dark page. */
+html.dark .gradient-text {
+  background-image: linear-gradient(120deg, #38bdf8 0%, #7dd3fc 50%, #bae6fd 100%);
+}
+
+/* The hero card is already dark in the light theme: keep its light pill button. */
+html.dark .hero-button { background: #bae6fd; color: #103a55; }
+html.dark .hero-button:hover { background: #e0f7ff; }
+html.dark .hero-note { background: #bae6fd; color: #103a55; }
+
+/* Logo artwork is dark navy: give it a light backing chip in dark mode. */
+html.dark .site-logo {
+  border-radius: 0.85rem;
+  background: rgba(244, 251, 255, 0.94);
+  padding: 0.2rem 0.55rem;
+}
+
+/* Third-party embeds (Healthie) render light; frame them so they sit well. */
+html.dark iframe {
+  background: #fff;
+  border-radius: 0.75rem;
+}
+
+/* Photos read slightly too bright on a dark page. */
+html.dark img:not(.site-logo) {
+  filter: brightness(0.94);
+}
+
+/* Smooth switch between themes, without animating every hover. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
+}

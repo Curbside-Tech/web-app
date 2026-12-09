@@ -28,7 +28,7 @@ export default function Footer() {
               <img
                 src={logoHorizontal}
                 alt="Curbside Health"
-                className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="site-logo h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
               />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-500">

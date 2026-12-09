@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logoHorizontal from '../../assets/logo-horizontal.png';
+import ThemeToggle from '../ThemeToggle';
 
 interface NavBarProps {
   onNavigate?: () => void;
@@ -37,7 +38,7 @@ export default function NavBar({ onNavigate }: NavBarProps) {
             <img
               src={logoHorizontal}
               alt="Curbside Health"
-              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="site-logo h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
           </Link>
 
@@ -61,11 +62,14 @@ export default function NavBar({ onNavigate }: NavBarProps) {
             <Link to="/sign-up" onClick={closeMenu} className="btn-primary px-4 py-2 text-xs sm:px-5 sm:text-sm">Sign up</Link>
           </div> */}
 
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
           <button type="button" onClick={() => setIsOpen((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-[#e7f6fd] md:hidden" aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isOpen}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
               {isOpen ? <path strokeLinecap="round" d="m6 6 12 12M18 6 6 18" /> : <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
+          </div>
         </div>
 
         {isOpen && <div className="mt-3 border-t border-slate-100 pt-3 md:hidden">

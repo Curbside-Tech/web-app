@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: variant follows the .dark class on <html> (see src/styles/dark.css). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-teal-accent: #0b6e9d;
   --color-teal-accent-hover: #07577f;
