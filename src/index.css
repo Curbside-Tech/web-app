@@ -29,6 +29,12 @@
     scroll-behavior: smooth;
   }
 
+  /* Keyboard focus: a clear ring on links, buttons and other controls (mouse clicks stay ring-free). */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-accent);
+    outline-offset: 3px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -384,7 +390,7 @@
   .triage-hero::before { position: absolute; inset: 0; background: radial-gradient(circle at 87% 24%, rgba(125,211,252,.25), transparent 25%), radial-gradient(circle at 56% 112%, rgba(56,189,248,.17), transparent 34%); content: ""; }
   .triage-hero-copy { position: relative; z-index: 1; }.triage-hero-copy p { color: #bae6fd; font-size: .67rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }.triage-hero-copy h1 { margin-top: .85rem; color: #fff; font-size: clamp(2.25rem, 5vw, 3.7rem); font-weight: 800; letter-spacing: -.035em; line-height: .96; }.triage-hero-copy span { display: block; max-width: 31rem; margin-top: 1.15rem; color: rgba(255,255,255,.74); font-size: .91rem; line-height: 1.65; }
   .triage-hero-mark { position: relative; z-index: 1; align-self: center; justify-self: center; width: 9rem; height: 9rem; }.triage-hero-mark i { position: absolute; border: 1px solid rgba(186,230,253,.44); border-radius: 50%; }.triage-hero-mark i:first-child { inset: 0; }.triage-hero-mark i:nth-child(2) { inset: 1.5rem; border-color: rgba(255,255,255,.22); }.triage-hero-mark b { position: absolute; inset: 3.25rem; display: grid; place-items: center; border-radius: 1rem; color: #103a55; background: #bae6fd; font-size: .95rem; transform: rotate(12deg); }
-  .triage-card { position: relative; z-index: 2; margin: -1.6rem 1.25rem 0; overflow: hidden; border: 1px solid rgba(11,110,157,.14); border-radius: 1.5rem; background: rgba(255,255,255,.95); box-shadow: 0 22px 50px rgba(17,43,60,.11); backdrop-filter: blur(10px); }.triage-progress-track { height: .35rem; background: #dcecf3; }.triage-progress-value { height: 100%; border-radius: 0 99px 99px 0; background: linear-gradient(90deg,#0b6e9d,#38bdf8); transition: width .35s ease; }.triage-content { padding: clamp(1.5rem, 4vw, 3rem); }.triage-card-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }.triage-kicker { color: #0b6e9d; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }.triage-card-header p { margin-top: .3rem; color: #6a8595; font-size: .8rem; font-weight: 600; }.triage-step-count { border-radius: 999px; padding: .42rem .7rem; color: #174b66; font-size: .7rem; font-weight: 800; background: #e7f6fd; white-space: nowrap; }
+  .triage-card { position: relative; z-index: 2; margin: -1.6rem 1.25rem 0; overflow: hidden; border: 1px solid rgba(11,110,157,.14); border-radius: 1.5rem; background: rgba(255,255,255,.95); box-shadow: 0 22px 50px rgba(17,43,60,.11); backdrop-filter: blur(10px); }.triage-progress-track { height: .35rem; background: #dcecf3; }.triage-progress-value { height: 100%; border-radius: 0 99px 99px 0; background: linear-gradient(90deg,#0b6e9d,#38bdf8); transition: width .35s ease; }.triage-content { padding: clamp(1.5rem, 4vw, 3rem); }.triage-card-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }.triage-kicker { color: #0b6e9d; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }.triage-card-header p { margin-top: .3rem; color: #557080; font-size: .8rem; font-weight: 600; }.triage-step-count { border-radius: 999px; padding: .42rem .7rem; color: #174b66; font-size: .7rem; font-weight: 800; background: #e7f6fd; white-space: nowrap; }
   .triage-question-state { position: relative; padding-top: 3rem; }.triage-question-number { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .9rem; color: #0b6e9d; font-size: .78rem; font-weight: 800; background: #e8f7fc; }.triage-question-state h3 { max-width: 42rem; margin-top: 1rem; color: #112b3c; font-size: clamp(1.45rem, 3.4vw, 2.25rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.16; }.triage-options { display: grid; gap: .75rem; margin-top: 2rem; }.triage-option { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .85rem; width: 100%; border: 1px solid #d5e7ee; border-radius: 1rem; padding: .95rem 1rem; color: #294355; font-size: .92rem; font-weight: 700; text-align: left; background: #fff; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }.triage-option:hover { transform: translateY(-2px); border-color: #5bb9df; color: #103a55; background: #f3fbfe; box-shadow: 0 10px 22px rgba(11,110,157,.1); }.triage-option-letter { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #b7d5e2; border-radius: .65rem; color: #63869a; font-size: .68rem; }.triage-option-arrow { width: 1.1rem; height: 1.1rem; color: #0b6e9d; transition: transform .2s ease; }.triage-option:hover .triage-option-arrow { transform: translateX(3px); }
   .triage-text-form { display: grid; gap: .85rem; margin-top: 2rem; }.triage-text-input { width: 100%; border: 1px solid #cfe2eb; border-radius: 1rem; padding: 1rem; color: #112b3c; outline: none; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }.triage-text-input:focus { border-color: #0b6e9d; box-shadow: 0 0 0 4px rgba(56,189,248,.16); }.triage-primary-button, .triage-secondary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; border-radius: .9rem; padding: .75rem 1.15rem; font-size: .83rem; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }.triage-primary-button { color: #fff; background: #0b6e9d; box-shadow: 0 10px 20px rgba(11,110,157,.22); }.triage-primary-button:hover { transform: translateY(-2px); background: #07577f; box-shadow: 0 15px 24px rgba(7,87,127,.28); }.triage-secondary-button { border: 1px solid #cfe2eb; color: #496a7e; background: #fff; }.triage-secondary-button:hover { background: #f3fbfe; }.triage-text-continue { width: 100%; }
   .triage-emergency { max-width: 38rem; margin: 3rem auto 1rem; text-align: center; }.triage-emergency-icon { display: grid; width: 4.1rem; height: 4.1rem; place-items: center; margin: 0 auto; border-radius: 1.2rem; color: #b91c1c; font-size: 1.9rem; font-weight: 800; background: #fee2e2; }.triage-emergency > span { display: block; margin-top: 1.25rem; color: #b91c1c; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }.triage-emergency h3 { margin-top: .6rem; color: #450a0a; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.025em; }.triage-emergency p { margin: 1rem auto 1.5rem; color: #7f1d1d; font-size: .9rem; line-height: 1.65; }
@@ -530,4 +536,23 @@
   .treatment-card-cover-mark svg { width: 1.45rem; height: 1.45rem; }
   @media (min-width: 1280px) { .treatment-card-title { font-size: clamp(1.3rem, 1.55vw, 1.55rem); } }
   .triage-hero::before, .triage-page--uri .triage-hero::before, .triage-page--sti .triage-hero::before { background: radial-gradient(closest-side circle at 88% 50%, rgba(186,230,253,.7), transparent); }
+}
+
+/* Hidden until a keyboard user tabs to it, then shown top-left above the nav. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  background: #0b6e9d;
+  box-shadow: 0 10px 24px rgba(17, 43, 60, 0.2);
+}
+.skip-link:focus {
+  transform: translateY(0);
 }

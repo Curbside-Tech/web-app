@@ -78,7 +78,7 @@
   html.dark .triage-progress-track { background: #172d37; }
   html.dark .triage-progress-value { background: linear-gradient(90deg,#0b6e9d,#38bdf8); }
   html.dark .triage-kicker { color: #7bcdf4; }
-  html.dark .triage-card-header p { color: #6a8595; }
+  html.dark .triage-card-header p { color: #96acb9; }
   html.dark .triage-step-count { color: #a3d2ea; background: #112a36; }
   html.dark .triage-question-number { color: #7bcdf4; background: #112c36; }
   html.dark .triage-question-state h3 { color: #c1dced; }
@@ -198,6 +198,7 @@
   html.dark .treatment-card--sti .treatment-card-cover-mark i:last-child { background: #174b66; }
   html.dark .treatment-card-cover-mark { color: #7bcdf4; }
   html.dark .triage-hero::before, html.dark .triage-page--uri .triage-hero::before, html.dark .triage-page--sti .triage-hero::before { background: radial-gradient(closest-side circle at 88% 50%, rgba(20, 50, 66, 0.7), transparent); }
+  html.dark .skip-link { color: #fff; background: #0b6e9d; box-shadow: 0 10px 24px rgba(17, 43, 60, 0.2); }
 }
 
 /* Tailwind classes with literal colours. Unlayered so they win over the utilities layer. */

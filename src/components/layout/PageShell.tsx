@@ -24,10 +24,13 @@ function LiquidBlobs() {
 export default function PageShell({ children }: PageShellProps) {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#f4fbff]">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <LiquidBlobs />
       <div className="relative z-10 flex min-h-screen flex-col">
         <NavBar />
-        <main className="page-content flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="page-content flex-1 outline-none">{children}</main>
         <Footer />
       </div>
     </div>
