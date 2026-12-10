@@ -1,4 +1,4 @@
-import logoLight from '../assets/logo-horizontal.png';
+import logoLight from '../assets/logo-horizontal.webp';
 import logoDark from '../assets/logo-horizontal-dark.webp';
 
 /** The Curbside wordmark: navy artwork in light mode, a light version in dark mode. */

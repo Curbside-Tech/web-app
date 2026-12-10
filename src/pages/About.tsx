@@ -8,12 +8,11 @@ import jafferAhmadPhoto from '../assets/team/jaffer-ahmad.webp';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 // Bios are the doctors' own text, supplied by Curbside on 2026-12-05. Keep them verbatim;
-// specialties, tags and `boardCertified` only restate what each bio says.
+// badges and `boardCertified` only restate what each bio says.
 const doctors = [
   {
     name: 'Dr. Abdul Sattar',
     credentials: 'MD',
-    specialties: ['Internal Medicine'],
     role: 'Co-Founder & Clinical Physician',
     image: abdulSattarPhoto,
     boardCertified: true,
@@ -26,7 +25,6 @@ const doctors = [
   {
     name: 'Dr. Sushant Kapoor',
     credentials: 'MD',
-    specialties: ['Internal Medicine', 'Emergency Medicine', 'Critical Care'],
     role: 'Co-Founder & Clinical Physician',
     image: sushantKapoorPhoto,
     boardCertified: true,
@@ -38,7 +36,6 @@ const doctors = [
   {
     name: 'Dr. Jaffer Ahmad',
     credentials: 'MD',
-    specialties: ['Internal Medicine', 'Hospitalist'],
     role: 'Co-Founder & Clinical Physician',
     image: jafferAhmadPhoto,
     boardCertified: false, // not stated in his bio; set to true once confirmed
@@ -198,17 +195,7 @@ export default function About() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap gap-1.5">
-                    {doctor.specialties.map((specialty) => (
-                      <span
-                        key={specialty}
-                        className="whitespace-nowrap rounded-full bg-teal-accent-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-accent"
-                      >
-                        {specialty}
-                      </span>
-                    ))}
-                  </div>
-                  <h3 className="mt-3 text-xl font-extrabold text-slate-deep">
+                  <h3 className="text-xl font-extrabold text-slate-deep">
                     {doctor.name}, <span className="text-teal-accent">{doctor.credentials}</span>
                   </h3>
                   <p className="text-xs font-semibold text-slate-500">{doctor.role}</p>
