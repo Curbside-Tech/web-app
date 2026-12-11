@@ -54,7 +54,7 @@ const pillars = [
       </svg>
     ),
     title: 'Physician-Led Care',
-    description: 'Every intake is reviewed directly by a licensed, board-certified physician — never an automated algorithm or chatbot.',
+    description: 'Every intake is reviewed directly by a licensed U.S. physician — never an automated algorithm or chatbot.',
   },
   {
     icon: (
@@ -72,7 +72,7 @@ const pillars = [
       </svg>
     ),
     title: 'HIPAA & Healthie EMR',
-    description: 'Your health records and prescriptions are securely stored and encrypted in partnership with Healthie EMR.',
+    description: 'Your health records and prescriptions are kept in Healthie, a HIPAA-compliant electronic medical record.',
   },
   {
     icon: (
@@ -116,12 +116,12 @@ export default function About() {
                   As practicing physicians, we routinely witnessed patients delaying care for common, highly treatable conditions — such as urinary tract infections, respiratory symptoms, and intimate health concerns — simply because getting a standard doctor&apos;s appointment took days or required hours in a germ-filled urgent care waiting room.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  We built <strong>Curbside Health</strong> to bridge that gap. By combining simple online check-ins and secure video consultations with accredited Electronic Medical Records (EMR), we deliver board-certified medical attention directly to patients on their terms.
+                  We built <strong>Curbside Health</strong> to bridge that gap. By combining simple online check-ins and secure video consultations with accredited Electronic Medical Records (EMR), we deliver physician-led medical care directly to patients on their terms.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
                   <span className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Board-certified U.S. physicians
+                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Licensed U.S. physicians
                   </span>
                   <span className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-teal-accent" /> Doctor-designed safety questions
@@ -143,7 +143,7 @@ export default function About() {
                 <div className="mt-6 border-t border-teal-accent/15 pt-4">
                   <div className="text-xs font-bold uppercase tracking-wider text-teal-accent">Electronic Medical Record</div>
                   <p className="mt-1 text-xs text-slate-500">
-                    Integrated with Healthie EMR for encrypted records &amp; secure communication.
+                    Your records and messages are kept in Healthie EMR.
                   </p>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export default function About() {
             <span className="section-eyebrow">Our Leadership &amp; Clinicians</span>
             <h2 className="section-heading">Meet our physicians</h2>
             <p className="section-subheading mx-auto max-w-2xl">
-              Meet the licensed, board-certified clinicians behind Curbside Health.
+              Meet the licensed physicians behind Curbside Health.
             </p>
           </div>
 

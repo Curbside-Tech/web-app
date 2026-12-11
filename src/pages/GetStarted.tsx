@@ -150,7 +150,7 @@ export default function GetStarted() {
                     <span>→</span>
                   </Link>
                   <p className="mt-2 text-center text-[11px] text-slate-400">
-                    Protected by Healthie EMR &amp; 256-bit encryption
+                    Your answers go securely into Healthie EMR
                   </p>
                 </div>
               </GlassCard>

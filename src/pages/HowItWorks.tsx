@@ -19,7 +19,7 @@ const organServices = [
     cost: '$39',
     format: 'Async visit',
     blurb:
-      'Targeted clinical evaluation for painful urination, dysuria, urgency, and bladder pressure. A board-certified physician reviews your symptoms and issues antibiotic therapy or symptom relief directly to your pharmacy when appropriate.',
+      'Targeted clinical evaluation for painful urination, dysuria, urgency, and bladder pressure. A licensed physician reviews your symptoms and issues antibiotic therapy or symptom relief directly to your pharmacy when appropriate.',
     treats: ['Dysuria & burning', 'Urinary frequency', 'Bladder discomfort', 'Uncomplicated cystitis'],
     graphic: (
       <svg className="h-16 w-16 text-teal-accent" viewBox="0 0 64 64" fill="none">
@@ -255,7 +255,7 @@ export default function HowItWorks() {
                 </span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 flex-1">
-                Complete a guided health questionnaire at your own convenience. A licensed board-certified physician reviews your responses, medical history, and photos, then sends you a comprehensive care plan and pharmacy prescriptions — typically within a couple of hours.
+                Complete a guided health questionnaire at your own convenience. A licensed physician reviews your responses, medical history, and photos, then sends you a comprehensive care plan and pharmacy prescriptions — typically within a couple of hours.
               </p>
               <div className="mt-6 border-t border-slate-100 pt-3 text-xs font-semibold text-slate-500">
                 ⏱ 15–20 min dedicated physician review
@@ -467,18 +467,18 @@ export default function HowItWorks() {
                   Your secure patient account, powered by Healthie
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Curbside Health is legitimate clinical medicine provided by licensed, board-certified medical doctors. Federal HIPAA guidelines and state medical board regulations strictly mandate that all telehealth visits and prescriptions be documented within an accredited <strong>Electronic Medical Record (EMR)</strong>.
+                  Curbside Health is real clinical medicine provided by licensed U.S. medical doctors. Every telehealth visit and prescription must be documented in a proper <strong>Electronic Medical Record (EMR)</strong>.
                 </p>
                 <p className="mt-3 text-base leading-relaxed text-slate-600">
-                  To fulfill these legal safety requirements and ensure your personal data is end-to-end encrypted, <strong>all of our clinical services require you to sign up for a free, confidential patient portal through Healthie</strong>.
+                  To meet these requirements and keep your health information in one confidential place, <strong>all of our clinical services require you to sign up for a free, confidential patient portal through Healthie</strong>.
                 </p>
 
                 <div className="mt-6 space-y-3">
                   <div className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-teal-accent shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-sm text-slate-800">256-Bit Bank-Grade HIPAA Encryption:</strong>
-                      <span className="text-sm text-slate-600"> Your health questionnaires, doctor notes, and medical records remain private and secure.</span>
+                      <strong className="text-sm text-slate-800">Held in a HIPAA-compliant EMR:</strong>
+                      <span className="text-sm text-slate-600"> Your health questionnaires, doctor notes, and medical records are kept in Healthie, not on this website.</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

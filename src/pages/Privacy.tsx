@@ -21,7 +21,7 @@ const sections = [
   {
     title: '4. Data Security',
     content:
-      'All data is transmitted over encrypted connections (TLS/SSL). Health records are stored in HIPAA-compliant infrastructure with access controls and audit logging.',
+      'This website is served over an encrypted connection (HTTPS) and does not store your health information. Booking forms, health records and messages are handled by Healthie, our HIPAA-compliant electronic medical record provider.',
   },
   {
     title: '5. Information Sharing',
@@ -36,7 +36,7 @@ const sections = [
   {
     title: '7. Cookies and Analytics',
     content:
-      'We use essential cookies for authentication and session management. Analytics cookies help us understand usage patterns — you may opt out through your browser settings.',
+      'This website does not use analytics or advertising cookies. It only remembers your light or dark display preference in your browser. Booking forms and the patient portal are provided by Healthie, which may use its own essential cookies to keep you signed in.',
   },
   {
     title: '8. Data Retention',
@@ -62,7 +62,7 @@ export default function Privacy() {
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
           <h1 className="section-heading">Privacy Policy</h1>
-          <p className="section-subheading">Last updated: August 2026</p>
+          <p className="section-subheading">Last updated: December 2026</p>
         </div>
         <GlassCard padding="lg" className="mt-10">
           <div className="space-y-6">
