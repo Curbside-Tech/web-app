@@ -19,6 +19,11 @@ export default function GetStarted() {
     if (selectedFilter === 'subscription') return item.mode === 'subscription' || item.subscriptionRequired;
     return true;
   });
+  // Services you can book right now come before the "Coming soon" ones.
+  const isBookable = (id: string) => resolveBooking(id).kind === 'triage';
+  const sortedTreatments = [...filteredTreatments].sort((a, b) => Number(isBookable(b.id)) - Number(isBookable(a.id)));
+  // On phones each card's "What's included" list starts folded; on wider screens it's always shown.
+  const [openDetails, setOpenDetails] = useState<Record<string, boolean>>({});
 
   return (
     <PageShell>
@@ -62,7 +67,7 @@ export default function GetStarted() {
 
         {/* SERVICES BREAKDOWN GRID */}
         <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredTreatments.map((service) => {
+          {sortedTreatments.map((service) => {
             const isVideo = service.mode === 'video';
             const isSub = service.mode === 'subscription' || service.subscriptionRequired;
 
@@ -124,10 +129,32 @@ export default function GetStarted() {
                   {/* What is Offered Details */}
                   {service.details && service.details.length > 0 && (
                     <div className="mt-6 border-t border-slate-100 pt-4">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 md:hidden"
+                        aria-expanded={!!openDetails[service.id]}
+                        aria-controls={`included-${service.id}`}
+                        onClick={() => setOpenDetails((prev) => ({ ...prev, [service.id]: !prev[service.id] }))}
+                      >
+                        <span>What&apos;s included ({service.details.length})</span>
+                        <svg
+                          aria-hidden="true"
+                          className={`h-4 w-4 transition-transform ${openDetails[service.id] ? 'rotate-180' : ''}`}
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2.5}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                      <p className="hidden text-[11px] font-bold uppercase tracking-wider text-slate-400 md:block">
                         What is included &amp; offered:
                       </p>
-                      <ul className="mt-3 space-y-2">
+                      <ul
+                        id={`included-${service.id}`}
+                        className={`mt-3 space-y-2 md:block ${openDetails[service.id] ? '' : 'hidden'}`}
+                      >
                         {service.details.map((detail, idx) => (
                           <li key={idx} className="flex items-start gap-2 text-xs text-slate-600 leading-normal">
                             <CheckCircle className="h-4 w-4 text-teal-accent shrink-0 mt-0.5" />
