@@ -20,7 +20,7 @@ const comparisons = [
   {
     feature: 'Physician Review',
     traditional: 'Rushed 7-minute in-person visit',
-    curbside: 'Dedicated review by board-certified doctors',
+    curbside: 'Dedicated review by licensed physicians',
     curbsideBadge: '100% MD/DO',
   },
   {
@@ -57,7 +57,7 @@ const visualSections = [
             ⚡ Avg. Review: &lt; 2 Hours
           </div>
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Clinicians Active Now
+            Reviewed by a real physician
           </div>
         </div>
       </div>
@@ -65,9 +65,9 @@ const visualSections = [
   },
   {
     id: 'physicians',
-    tag: 'Board-Certified Care',
+    tag: 'Physician-Led Care',
     title: '100% Licensed U.S. Physicians',
-    blurb: 'Every visit is evaluated by real board-certified medical doctors. We never use diagnostic AI bots or substitute lower-tier care.',
+    blurb: 'Every visit is evaluated by a real, licensed U.S. medical doctor. We never use diagnostic AI bots or substitute lower-tier care.',
     points: ['Rigorous state license verification', 'Active malpractice vetting', 'Evidence-based clinical guidelines'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9f2fa] to-[#c1eaf7] p-4 overflow-hidden">
@@ -86,10 +86,10 @@ const visualSections = [
   },
   {
     id: 'privacy',
-    tag: 'Bank-Grade Security',
-    title: 'HIPAA-compliant & Healthie EMR',
-    blurb: 'Your medical history and personal information are guarded with 256-bit encryption in partnership with Healthie EMR.',
-    points: ['256-bit end-to-end encryption', 'Full HIPAA compliance', 'Confidential electronic records'],
+    tag: 'Private by Design',
+    title: 'Your records stay in Healthie',
+    blurb: 'Your medical history and personal details are kept in Healthie, a HIPAA-compliant electronic medical record, never on this website.',
+    points: ['Encrypted connection (HTTPS)', 'Records held in Healthie EMR', 'Never sold to third parties'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#e8f7fd] to-[#d3effa] p-4 overflow-hidden">
         <div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-sky-200/50" />
@@ -100,7 +100,7 @@ const visualSections = [
             </svg>
           </div>
           <div className="rounded-full bg-teal-accent text-white px-3 py-1 text-xs font-bold shadow-sm">
-            🔒 HIPAA Encrypted
+            🔒 Private &amp; Confidential
           </div>
           <span className="text-[11px] font-medium text-slate-600">Healthie EMR Integrated</span>
         </div>
@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
           </GlassCard>
           <GlassCard padding="sm" className="text-center">
             <span className="text-2xl font-extrabold text-teal-accent sm:text-3xl">100%</span>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Board-Certified</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">U.S.-Licensed MDs</p>
           </GlassCard>
           <GlassCard padding="sm" className="text-center">
             <span className="text-2xl font-extrabold text-teal-accent sm:text-3xl">0 min</span>

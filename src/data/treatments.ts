@@ -61,7 +61,7 @@ export const treatments: Treatment[] = [
   {
     id: 'video-consult',
     name: 'General Video Doctor Consultation',
-    description: 'Connect one-on-one with a board-certified physician for visual exams, rashes, or complex questions.',
+    description: 'Connect one-on-one with a licensed physician for visual exams, rashes, or complex questions.',
     mode: 'video',
     subscriptionRequired: false,
     price: '$69',
