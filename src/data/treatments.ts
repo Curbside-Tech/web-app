@@ -4,7 +4,7 @@ export const treatments: Treatment[] = [
   {
     id: 'uti',
     name: 'UTI (Urinary Tract Infection)',
-    description: 'Get relief for uncomplicated urinary tract infections with a quick, clinician-led async consultation.',
+    description: 'Get relief for uncomplicated urinary tract infections with a quick, clinician-led secure online visit.',
     mode: 'async',
     subscriptionRequired: false,
     price: '$39',

@@ -8,7 +8,7 @@ import jafferAhmadPhoto from '../assets/team/jaffer-ahmad.webp';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 // Bios are the doctors' own text, supplied by Curbside on 2026-12-05. Keep them verbatim;
-// badges and `boardCertified` only restate what each bio says.
+// badges restate what each bio says; `boardCertified` is as each doctor confirmed it.
 const doctors = [
   {
     name: 'Dr. Abdul Sattar',
@@ -38,7 +38,7 @@ const doctors = [
     credentials: 'MD',
     role: 'Co-Founder & Clinical Physician',
     image: jafferAhmadPhoto,
-    boardCertified: false, // not stated in his bio; set to true once confirmed
+    boardCertified: true, // confirmed by Dr. Ahmad on 2026-12-13: board certified in internal medicine
     bio: [
       'Dr. Jaffer Nooralam Ahmad is an internal medicine physician and hospitalist with 8 years of experience caring for adults in complex clinical settings. He has treated acutely and chronically ill patients in the hospital and has taught and mentored residents. His approach is evidence-based, thorough, and centered on clear communication. He is dedicated to bringing stellar, direct healthcare to underserved and rural communities, where access to a physician can be hard to find. Through Curbside Health, Dr. Ahmad uses telehealth to deliver compassionate, personal care wherever his patients live.',
     ],

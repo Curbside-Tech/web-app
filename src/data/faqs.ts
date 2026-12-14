@@ -5,7 +5,7 @@ export const faqs: FaqItem[] = [
     id: 'how-it-works',
     question: 'How does Curbside Health work?',
     answer:
-      'Choose a condition, answer a few health questions, and a licensed doctor reviews your case. For async visits you receive a care plan within hours; for video visits you meet live with a physician.',
+      'Choose a condition, answer a few health questions, and a licensed doctor reviews your case. For secure online visits you receive a care plan within hours; for video visits you meet live with a physician.',
   },
   {
     id: 'licensed-doctors',

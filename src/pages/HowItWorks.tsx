@@ -17,7 +17,7 @@ const organServices = [
     condition: 'UTI (Urinary Tract Infection)',
     timeCommitted: '15 min physician review',
     cost: '$39',
-    format: 'Async visit',
+    format: 'Secure online visit',
     blurb:
       'Targeted clinical evaluation for painful urination, dysuria, urgency, and bladder pressure. A licensed physician reviews your symptoms and issues antibiotic therapy or symptom relief directly to your pharmacy when appropriate.',
     treats: ['Dysuria & burning', 'Urinary frequency', 'Bladder discomfort', 'Uncomplicated cystitis'],
@@ -56,7 +56,7 @@ const organServices = [
     condition: 'URI (Upper Respiratory Infection)',
     timeCommitted: '15 min physician review',
     cost: '$39',
-    format: 'Async visit',
+    format: 'Secure online visit',
     blurb:
       'Fast medical guidance for colds, sinus congestion, acute bronchitis, and sore throats. Clinicians review your symptom progression, rule out emergency complications, and send safe relief plans and prescriptions.',
     treats: ['Sinus pressure & pain', 'Acute cough & bronchitis', 'Sore throat & pharyngitis', 'Congestion & cold'],
@@ -89,7 +89,7 @@ const organServices = [
     condition: 'STI Exposure & Screening',
     timeCommitted: '20 min physician review',
     cost: '$49',
-    format: 'Async visit',
+    format: 'Secure online visit',
     blurb:
       'Completely private, judgment-free clinical intake for recent exposure concerns, asymptomatic testing, or discharge evaluation. Clinicians coordinate lab testing and prescribe treatments under strict medical confidentiality.',
     treats: ['Known exposure triage', 'Asymptomatic screening', 'Discharge concerns', 'Prophylaxis guidance'],
@@ -164,7 +164,7 @@ const organServices = [
 const costTableData = [
   {
     service: 'UTI (Urinary Tract Infection)',
-    format: 'Async Consultation',
+    format: 'Secure Online Visit',
     timeCommitted: '15 min physician review',
     price: '$39',
     billing: 'Flat one-time fee',
@@ -173,7 +173,7 @@ const costTableData = [
   },
   {
     service: 'URI (Upper Respiratory Infection)',
-    format: 'Async Consultation',
+    format: 'Secure Online Visit',
     timeCommitted: '15 min physician review',
     price: '$39',
     billing: 'Flat one-time fee',
@@ -182,7 +182,7 @@ const costTableData = [
   },
   {
     service: 'STI Exposure & Screening',
-    format: 'Async Consultation',
+    format: 'Secure Online Visit',
     timeCommitted: '20 min physician review',
     price: '$49',
     billing: 'Flat one-time fee',
@@ -249,7 +249,7 @@ export default function HowItWorks() {
                 <AsyncIcon className="h-6 w-6" />
               </div>
               <div className="mt-4 flex items-center justify-between">
-                <h3 className="text-xl font-bold text-slate-deep">Async consultations</h3>
+                <h3 className="text-xl font-bold text-slate-deep">Secure online visits</h3>
                 <span className="rounded-full bg-teal-accent-light px-2.5 py-0.5 text-[11px] font-bold text-teal-accent">
                   On your time
                 </span>

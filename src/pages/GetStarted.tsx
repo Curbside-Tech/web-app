@@ -46,7 +46,7 @@ export default function GetStarted() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
             {[
               { id: 'all', label: 'All Services' },
-              { id: 'async', label: 'Async Visits ($39–$49)' },
+              { id: 'async', label: 'Secure Online Visits ($39–$49)' },
               { id: 'video', label: 'Video Consults ($69)' },
               { id: 'subscription', label: 'Ongoing Programs ($49/mo)' },
             ].map((tab) => (
@@ -93,7 +93,7 @@ export default function GetStarted() {
                         }`}
                       >
                         {isVideo ? <VideoIcon /> : <AsyncIcon />}
-                        {isVideo ? 'Video Visit' : isSub ? 'Subscription' : 'Async Visit'}
+                        {isVideo ? 'Video Visit' : isSub ? 'Subscription' : 'Secure Online Visit'}
                       </span>
                       {service.category && (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
