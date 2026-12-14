@@ -88,7 +88,7 @@ describe('about page', () => {
     expect(html).not.toContain('unsplash');
   });
 
-  it('shows "Board Certified" only for doctors whose bio says so', () => {
-    expect(html.match(/>Board Certified</g)).toHaveLength(2);
+  it('shows "Board Certified" for all three doctors (Dr. Ahmad confirmed his on 2026-12-13)', () => {
+    expect(html.match(/>Board Certified</g)).toHaveLength(3);
   });
 });

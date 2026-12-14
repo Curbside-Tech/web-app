@@ -43,7 +43,7 @@ const visualSections = [
     tag: 'Accessible Anywhere',
     title: 'Care on your schedule, not clinic hours',
     blurb: 'Healthcare should conform to your life. Fill out a secure clinical questionnaire whenever symptoms strike — day or night.',
-    points: ['24/7 async intakes', 'No waiting rooms or commutes', 'Mobile, tablet, or laptop friendly'],
+    points: ['Secure online visits, 24/7', 'No waiting rooms or commutes', 'Mobile, tablet, or laptop friendly'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#e0f4fc] to-[#caedf9] p-4 overflow-hidden">
         <div className="absolute -right-6 -bottom-6 h-32 w-32 rounded-full bg-teal-accent/15" />

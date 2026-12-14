@@ -19,7 +19,7 @@ const carePaths = [
   {
     icon: <AsyncIcon className="h-6 w-6" />,
     eyebrow: 'On your own time',
-    title: 'Async care',
+    title: 'Secure online visits',
     description: 'Share your symptoms through a focused questionnaire whenever it is convenient for you.',
     detail: 'Best for many everyday concerns that do not need a live conversation.',
   },
@@ -57,7 +57,7 @@ export default function Home() {
 
           <div className="hero-orbit relative mt-12 min-h-[330px] lg:mt-0">
             <div className="hero-orbit-ring absolute inset-4 rounded-full" /><div className="hero-orbit-ring hero-orbit-ring--inner absolute inset-14 rounded-full" /><div className="hero-sun absolute left-[12%] top-[11%] h-16 w-16 rounded-full" />
-            <div className="hero-care-card absolute bottom-0 right-0 w-[88%] rounded-3xl p-5 sm:w-[76%] sm:p-6"><div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b7892]">Care update</p><h2 className="mt-2 text-xl font-bold tracking-tight text-slate-deep">Your visit is in good hands.</h2></div><span className="rounded-full bg-[#e0f7ff] px-3 py-1 text-xs font-bold text-[#174b66]">Today</span></div><div className="mt-6 flex items-center gap-3 border-t border-[#d4eaf2] pt-5"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e8f7fc] text-teal-accent"><VideoIcon className="h-5 w-5" /></span><div><p className="text-sm font-bold text-slate-deep">Your next step, made clear</p><p className="mt-0.5 text-xs text-slate-500">Easy async and video visits</p></div></div></div>
+            <div className="hero-care-card absolute bottom-0 right-0 w-[88%] rounded-3xl p-5 sm:w-[76%] sm:p-6"><div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b7892]">Care update</p><h2 className="mt-2 text-xl font-bold tracking-tight text-slate-deep">Your visit is in good hands.</h2></div><span className="rounded-full bg-[#e0f7ff] px-3 py-1 text-xs font-bold text-[#174b66]">Today</span></div><div className="mt-6 flex items-center gap-3 border-t border-[#d4eaf2] pt-5"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e8f7fc] text-teal-accent"><VideoIcon className="h-5 w-5" /></span><div><p className="text-sm font-bold text-slate-deep">Your next step, made clear</p><p className="mt-0.5 text-xs text-slate-500">Secure online and video visits</p></div></div></div>
             <div className="hero-note absolute right-2 top-4 rounded-2xl sm:right-6 sm:top-8 px-4 py-3 text-sm font-semibold text-[#174b66]">Care that fits your day <span className="ml-1">✦</span></div>
           </div>
         </section>
