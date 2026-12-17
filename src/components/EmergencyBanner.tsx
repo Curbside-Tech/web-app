@@ -8,12 +8,12 @@ export default function EmergencyBanner() {
           <AlertTriangle className="h-4 w-4 text-amber-600" />
         </div>
         <p className="text-sm leading-relaxed text-amber-900/90">
-          <strong className="font-semibold">Not for emergencies.</strong> If you are experiencing a medical
-          emergency, call{' '}
+          <strong className="font-semibold">Not for emergencies.</strong> If you have chest pain, trouble breathing
+          or other severe symptoms, call{' '}
           <a href="tel:911" className="font-bold text-amber-800 underline decoration-amber-400/60 underline-offset-2">
             911
           </a>{' '}
-          or go to your nearest emergency room immediately.
+          or go to your nearest emergency room now.
         </p>
       </div>
     </div>
