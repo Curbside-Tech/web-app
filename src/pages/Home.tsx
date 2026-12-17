@@ -40,7 +40,7 @@ const carePaths = [
 ];
 
 export default function Home() {
-  usePageMeta(null, 'Start a private online check-in for everyday health concerns like UTIs, respiratory infections and STI screening, reviewed by licensed U.S. clinicians.');
+  usePageMeta(null, 'Start a private online check-in for everyday health concerns like UTIs, respiratory infections and STI screening, reviewed by Texas-licensed physicians.');
   return (
     <PageShell>
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
@@ -62,7 +62,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-trust-grid grid gap-px overflow-hidden rounded-2xl border border-[#d6e8f1] bg-[#d6e8f1] sm:grid-cols-3"><div><strong>Start a visit in minutes</strong><span>on your time, from home</span></div><div><strong>Licensed U.S. clinicians</strong><span>real care from real people</span></div><div><strong>Private &amp; secure</strong><span>your health stays personal</span></div></section>
+        <section className="home-trust-grid grid gap-px overflow-hidden rounded-2xl border border-[#d6e8f1] bg-[#d6e8f1] sm:grid-cols-3"><div><strong>Start a visit in minutes</strong><span>on your time, from home</span></div><div><strong>Texas-licensed physicians</strong><span>real care from real people</span></div><div><strong>Private &amp; secure</strong><span>your health stays personal</span></div></section>
 
         <section className="py-24 sm:py-32"><div className="grid items-end gap-8 lg:grid-cols-[1fr_.74fr]"><div><span className="section-eyebrow">Care, without the runaround</span><h2 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-slate-deep sm:text-5xl">Healthcare that moves at the speed of your life.</h2></div><p className="max-w-md text-base leading-relaxed text-slate-600 lg:justify-self-end">No hold music. No crowded rooms. Start when it works for you and get a clear, clinically sound next step.</p></div><div className="mt-12 grid gap-4 md:grid-cols-3">{moments.map(([number, title, description]) => <article key={number} className="moment-card"><span>{number}</span><h3>{title}</h3><p>{description}</p><div className="moment-line" /></article>)}</div><Link to="/how-it-works" className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-teal-accent hover:text-teal-accent-hover">See the full care experience <span aria-hidden="true">→</span></Link></section>
 

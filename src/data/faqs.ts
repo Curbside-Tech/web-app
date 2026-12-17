@@ -11,7 +11,7 @@ export const faqs: FaqItem[] = [
     id: 'licensed-doctors',
     question: 'Are the doctors licensed?',
     answer:
-      'Yes. Every physician on our platform is licensed in the United States and vetted before joining. We verify credentials and monitor quality of care continuously.',
+      'Yes. Every physician on our platform is licensed in Texas and vetted before joining. We verify credentials and monitor quality of care continuously.',
   },
   {
     id: 'prescriptions',

@@ -54,7 +54,7 @@ const pillars = [
       </svg>
     ),
     title: 'Physician-Led Care',
-    description: 'Every intake is reviewed directly by a licensed U.S. physician — never an automated algorithm or chatbot.',
+    description: 'Every intake is reviewed directly by a Texas-licensed physician — never an automated algorithm or chatbot.',
   },
   {
     icon: (
@@ -121,7 +121,7 @@ export default function About() {
 
                 <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
                   <span className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Licensed U.S. physicians
+                    <CheckCircle className="h-4 w-4 text-teal-accent" /> Texas-licensed physicians
                   </span>
                   <span className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-teal-accent" /> Doctor-designed safety questions
@@ -221,7 +221,7 @@ export default function About() {
 
                   <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
                     <span>{doctor.boardCertified ? 'Board Certified' : ''}</span>
-                    <span className="font-semibold text-teal-accent">U.S. Licensed</span>
+                    <span className="font-semibold text-teal-accent">Texas Licensed</span>
                   </div>
                 </div>
               </GlassCard>
