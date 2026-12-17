@@ -571,3 +571,13 @@
   .triage-question-state { padding-top: 1.1rem; }
   .triage-question-state h3 { font-size: 1.45rem; }
 }
+
+/* Phones: the fixed "Start a visit" bar at the bottom of the screen. */
+@layer components {
+  .mobile-start-bar {
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(11, 110, 157, 0.12);
+    background: rgba(244, 251, 255, 0.92);
+    backdrop-filter: blur(12px);
+  }
+}

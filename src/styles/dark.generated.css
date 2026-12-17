@@ -199,13 +199,13 @@
   html.dark .treatment-card-cover-mark { color: #7bcdf4; }
   html.dark .triage-hero::before, html.dark .triage-page--uri .triage-hero::before, html.dark .triage-page--sti .triage-hero::before { background: radial-gradient(closest-side circle at 88% 50%, rgba(20, 50, 66, 0.7), transparent); }
   html.dark .skip-link { color: #fff; background: #0b6e9d; box-shadow: 0 10px 24px rgba(17, 43, 60, 0.2); }
+  html.dark .mobile-start-bar { border-top: 1px solid rgba(123, 205, 244, 0.12); background: rgba(15, 37, 50, 0.92); }
 }
 
 /* Tailwind classes with literal colours. Unlayered so they win over the utilities layer. */
 html.dark .bg-\[\#c8effb\]\/45 { background-color: rgba(19, 52, 62, 0.45); }
 html.dark .bg-\[\#d6e8f1\] { background-color: #172e39; }
 html.dark .bg-\[\#d7f3ff\]\/45 { background-color: rgba(18, 46, 57, 0.45); }
-html.dark .bg-\[\#e0f7ff\] { background-color: #112d37; }
 html.dark .bg-\[\#e0f7ff\]\/40 { background-color: rgba(17, 45, 55, 0.4); }
 html.dark .bg-\[\#e7f5fb\] { background-color: #112b36; }
 html.dark .bg-\[\#e7f6fd\] { background-color: #112a36; }
@@ -216,6 +216,7 @@ html.dark .bg-\[\#f4fbff\] { background-color: #0f2532; }
 html.dark .bg-white { background-color: #152028; }
 html.dark .bg-white\/40 { background-color: rgba(21, 32, 40, 0.4); }
 html.dark .bg-white\/60 { background-color: rgba(21, 32, 40, 0.6); }
+html.dark .bg-white\/70 { background-color: rgba(21, 32, 40, 0.7); }
 html.dark .bg-white\/80 { background-color: rgba(21, 32, 40, 0.8); }
 html.dark .bg-white\/90 { background-color: rgba(21, 32, 40, 0.9); }
 html.dark .bg-white\/95 { background-color: rgba(21, 32, 40, 0.95); }

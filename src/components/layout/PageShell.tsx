@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import NavBar from './NavBar';
 import Footer from './Footer';
+import MobileStartBar from './MobileStartBar';
 
 interface PageShellProps {
   children: ReactNode;
@@ -32,6 +33,7 @@ export default function PageShell({ children }: PageShellProps) {
         <NavBar />
         <main id="main-content" tabIndex={-1} className="page-content flex-1 outline-none">{children}</main>
         <Footer />
+        <MobileStartBar />
       </div>
     </div>
   );
