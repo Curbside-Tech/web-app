@@ -23,7 +23,7 @@ export const faqs: FaqItem[] = [
     id: 'insurance',
     question: 'Do you accept insurance?',
     answer:
-      'Many visits are self-pay for convenience and speed. We are expanding insurance partnerships — check your specific treatment page for current pricing and coverage options.',
+      'Curbside Health is self-pay. We don\'t bill insurance, so there is no claim to file and no surprise bill later. You see the flat fee for your visit before you start.',
   },
   {
     id: 'privacy',
