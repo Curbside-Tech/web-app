@@ -120,8 +120,9 @@ export default function GetStarted() {
 
                   {/* Title & Description */}
                   <h2 className="mt-4 text-xl font-extrabold text-slate-deep">
-                    {service.name}
+                    {service.plainName ?? service.name}
                   </h2>
+                  {service.plainName && <p className="mt-1 text-xs font-semibold text-slate-500">{service.name}</p>}
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {service.description}
                   </p>

@@ -69,7 +69,8 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
             </span>
           )}
         </div>
-        <h3 className="treatment-card-title">{treatment.name}</h3>
+        <h3 className="treatment-card-title">{treatment.plainName ?? treatment.name}</h3>
+        {treatment.plainName && <p className="mt-1 text-xs font-semibold text-slate-500">{treatment.name}</p>}
         <p className="treatment-card-description">{treatment.description}</p>
 
         <div className="treatment-card-note">{careNotes[treatment.id] ?? 'Private care with clear next steps.'}</div>
