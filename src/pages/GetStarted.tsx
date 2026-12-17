@@ -39,7 +39,7 @@ export default function GetStarted() {
             Choose a service. <span className="gradient-text">Care in minutes.</span>
           </h1>
           <p className="section-subheading mx-auto max-w-2xl">
-            Transparent flat fees with guaranteed clinician review time. Select your concern to begin your confidential intake.
+            Transparent flat fees, shown before you start. Select your concern to begin your confidential intake.
           </p>
 
           {/* FILTER TABS */}
