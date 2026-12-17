@@ -111,7 +111,7 @@ const visualSections = [
     id: 'pricing',
     tag: 'Zero Surprise Bills',
     title: 'Upfront, transparent flat pricing',
-    blurb: 'Know exactly what you pay before you begin. No insurance surprises, deductible gymnastics, or unexpected facility fees.',
+    blurb: 'Know exactly what you pay before you begin. No insurance surprises, deductible gymnastics, or unexpected facility fees. The fee covers your visit; any prescription is paid separately at your pharmacy.',
     points: ['Flat visits starting at $39', 'HSA & FSA card eligible', 'Zero surprise hospital bills'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#e3f5fc] to-[#c7e9f7] p-4 overflow-hidden">

@@ -26,6 +26,12 @@ export const faqs: FaqItem[] = [
       'Curbside Health is self-pay. We don\'t bill insurance, so there is no claim to file and no surprise bill later. You see the flat fee for your visit before you start.',
   },
   {
+    id: 'visit-fee',
+    question: 'What does the visit fee cover?',
+    answer:
+      'The fee covers your visit with a Curbside physician only. If you are prescribed medication, you pay for it separately at your pharmacy, at the pharmacy\'s own price.',
+  },
+  {
     id: 'privacy',
     question: 'Is my health information private?',
     answer:

@@ -556,7 +556,7 @@ export default function HowItWorks() {
             <span className="section-eyebrow">Cost Transparency</span>
             <h2 className="section-heading">A table of the costs</h2>
             <p className="section-subheading mx-auto max-w-xl">
-              100% upfront flat rates with committed physician time. No insurance billing, no surprise facility charges.
+              100% upfront flat rates with committed physician time. No insurance billing, no surprise facility charges. Prices cover the visit only; prescriptions are paid separately at your pharmacy.
             </p>
           </div>
 

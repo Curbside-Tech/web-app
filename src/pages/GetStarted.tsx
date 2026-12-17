@@ -145,7 +145,7 @@ export default function GetStarted() {
                         {service.price}
                       </span>
                       <span className="block whitespace-nowrap text-[10px] font-semibold text-slate-400">
-                        {service.mode === 'subscription' || service.subscriptionRequired ? 'Billed monthly' : 'Flat fee'}
+                        {service.mode === 'subscription' || service.subscriptionRequired ? 'Billed monthly' : 'Visit fee'}
                       </span>
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export default function GetStarted() {
               Zero surprise billing. Zero insurance runarounds.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Unlike traditional clinics that send unexpected hospital facility fees months later, Curbside Health is 100% flat fee. You know the exact cost before answering a single question. Eligible for HSA/FSA reimbursement.
+              Unlike traditional clinics that send unexpected hospital facility fees months later, Curbside Health is 100% flat fee. You know the exact cost before answering a single question. The fee covers your visit only; any prescription is paid for separately at your pharmacy. Eligible for HSA/FSA reimbursement.
             </p>
           </div>
 
