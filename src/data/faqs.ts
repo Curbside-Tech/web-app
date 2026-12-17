@@ -47,7 +47,7 @@ export const faqs: FaqItem[] = [
     id: 'states',
     question: 'Which states do you serve?',
     answer:
-      'We currently serve patients in most U.S. states. Your state is verified during sign-up to ensure we can provide care in your location.',
+      'We currently serve patients who are in Texas at the time of their visit. If you are outside Texas, please seek care from a clinician licensed in your state.',
   },
   {
     id: 'cancel-subscription',
