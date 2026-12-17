@@ -11,7 +11,7 @@ export const faqs: FaqItem[] = [
     id: 'licensed-doctors',
     question: 'Are the doctors licensed?',
     answer:
-      'Yes. Every physician on our platform is licensed in the United States and vetted before joining. We verify credentials and monitor quality of care continuously.',
+      'Yes. Every physician on our platform is licensed in Texas and vetted before joining. We verify credentials and monitor quality of care continuously.',
   },
   {
     id: 'prescriptions',
@@ -23,7 +23,13 @@ export const faqs: FaqItem[] = [
     id: 'insurance',
     question: 'Do you accept insurance?',
     answer:
-      'Many visits are self-pay for convenience and speed. We are expanding insurance partnerships — check your specific treatment page for current pricing and coverage options.',
+      'Curbside Health is self-pay. We don\'t bill insurance, so there is no claim to file and no surprise bill later. You see the flat fee for your visit before you start.',
+  },
+  {
+    id: 'visit-fee',
+    question: 'What does the visit fee cover?',
+    answer:
+      'The fee covers your visit with a Curbside physician only. If you are prescribed medication, you pay for it separately at your pharmacy, at the pharmacy\'s own price.',
   },
   {
     id: 'privacy',
@@ -41,7 +47,7 @@ export const faqs: FaqItem[] = [
     id: 'states',
     question: 'Which states do you serve?',
     answer:
-      'We currently serve patients in most U.S. states. Your state is verified during sign-up to ensure we can provide care in your location.',
+      'We currently serve patients who are in Texas at the time of their visit. If you are outside Texas, please seek care from a clinician licensed in your state.',
   },
   {
     id: 'cancel-subscription',

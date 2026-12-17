@@ -3,6 +3,8 @@ export type TreatmentMode = 'async' | 'video' | 'subscription';
 export interface Treatment {
   id: string;
   name: string;
+  /** Everyday words for the service, shown as the main title (the medical name sits under it). */
+  plainName?: string;
   description: string;
   mode: TreatmentMode;
   subscriptionRequired: boolean;

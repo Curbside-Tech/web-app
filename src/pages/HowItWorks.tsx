@@ -467,7 +467,7 @@ export default function HowItWorks() {
                   Your secure patient account, powered by Healthie
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  Curbside Health is real clinical medicine provided by licensed U.S. medical doctors. Every telehealth visit and prescription must be documented in a proper <strong>Electronic Medical Record (EMR)</strong>.
+                  Curbside Health is real clinical medicine provided by Texas-licensed medical doctors. Every telehealth visit and prescription must be documented in a proper <strong>Electronic Medical Record (EMR)</strong>.
                 </p>
                 <p className="mt-3 text-base leading-relaxed text-slate-600">
                   To meet these requirements and keep your health information in one confidential place, <strong>all of our clinical services require you to sign up for a free, confidential patient portal through Healthie</strong>.
@@ -556,7 +556,7 @@ export default function HowItWorks() {
             <span className="section-eyebrow">Cost Transparency</span>
             <h2 className="section-heading">A table of the costs</h2>
             <p className="section-subheading mx-auto max-w-xl">
-              100% upfront flat rates with committed physician time. No insurance billing, no surprise facility charges.
+              100% upfront flat rates with committed physician time. No insurance billing, no surprise facility charges. Prices cover the visit only; prescriptions are paid separately at your pharmacy.
             </p>
           </div>
 

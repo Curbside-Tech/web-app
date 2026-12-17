@@ -66,8 +66,8 @@ const visualSections = [
   {
     id: 'physicians',
     tag: 'Physician-Led Care',
-    title: '100% Licensed U.S. Physicians',
-    blurb: 'Every visit is evaluated by a real, licensed U.S. medical doctor. We never use diagnostic AI bots or substitute lower-tier care.',
+    title: '100% Texas-Licensed Physicians',
+    blurb: 'Every visit is evaluated by a real, Texas-licensed medical doctor. We never use diagnostic AI bots or substitute lower-tier care.',
     points: ['Rigorous state license verification', 'Active malpractice vetting', 'Evidence-based clinical guidelines'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9f2fa] to-[#c1eaf7] p-4 overflow-hidden">
@@ -111,7 +111,7 @@ const visualSections = [
     id: 'pricing',
     tag: 'Zero Surprise Bills',
     title: 'Upfront, transparent flat pricing',
-    blurb: 'Know exactly what you pay before you begin. No insurance surprises, deductible gymnastics, or unexpected facility fees.',
+    blurb: 'Know exactly what you pay before you begin. No insurance surprises, deductible gymnastics, or unexpected facility fees. The fee covers your visit; any prescription is paid separately at your pharmacy.',
     points: ['Flat visits starting at $39', 'HSA & FSA card eligible', 'Zero surprise hospital bills'],
     graphic: (
       <div className="relative flex h-48 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#e3f5fc] to-[#c7e9f7] p-4 overflow-hidden">
@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
           </GlassCard>
           <GlassCard padding="sm" className="text-center">
             <span className="text-2xl font-extrabold text-teal-accent sm:text-3xl">100%</span>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">U.S.-Licensed MDs</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Texas-Licensed MDs</p>
           </GlassCard>
           <GlassCard padding="sm" className="text-center">
             <span className="text-2xl font-extrabold text-teal-accent sm:text-3xl">0 min</span>

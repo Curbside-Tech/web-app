@@ -4,6 +4,7 @@ export const treatments: Treatment[] = [
   {
     id: 'uti',
     name: 'UTI (Urinary Tract Infection)',
+    plainName: 'Burning when you pee',
     description: 'Get relief for uncomplicated urinary tract infections with a quick, clinician-led secure online visit.',
     mode: 'async',
     subscriptionRequired: false,
@@ -23,6 +24,7 @@ export const treatments: Treatment[] = [
   {
     id: 'uri',
     name: 'URI (Upper Respiratory Infection)',
+    plainName: 'Cold, cough, sore throat or sinus',
     description: 'Treatment guidance for common colds, sinus congestion, acute bronchitis, and sore throat from home.',
     mode: 'async',
     subscriptionRequired: false,
@@ -42,6 +44,7 @@ export const treatments: Treatment[] = [
   {
     id: 'sti',
     name: 'STI Exposure & Screening',
+    plainName: 'STI exposure or testing',
     description: 'Private screening and triage for recent STI exposure, discharge, and asymptomatic testing coordination.',
     mode: 'async',
     subscriptionRequired: false,
@@ -61,6 +64,7 @@ export const treatments: Treatment[] = [
   {
     id: 'video-consult',
     name: 'General Video Doctor Consultation',
+    plainName: 'Talk to a doctor by video',
     description: 'Connect one-on-one with a licensed physician for visual exams, rashes, or complex questions.',
     mode: 'video',
     subscriptionRequired: false,
@@ -80,6 +84,7 @@ export const treatments: Treatment[] = [
   {
     id: 'chronic-care',
     name: 'Ongoing Health & Wellness Management',
+    plainName: 'Ongoing care and refills',
     description: 'Continuous doctor-led management, recurring refills, and ongoing check-ins for routine health concerns.',
     mode: 'subscription',
     subscriptionRequired: true,

@@ -8,6 +8,14 @@ import { treatments } from '../data/treatments';
 import { resolveBooking } from '../data/booking';
 import { usePageMeta } from '../hooks/usePageMeta';
 
+// Everyday descriptions that point people to the right service. Each matches that service's own description.
+const visitChooser = [
+  { id: 'uti', symptoms: 'Burning, pain or needing to pee often', short: 'UTI check-in' },
+  { id: 'uri', symptoms: 'Cold, cough, sore throat or sinus pressure', short: 'Respiratory check-in' },
+  { id: 'sti', symptoms: 'Possible STI exposure, symptoms or testing', short: 'STI check-in' },
+  { id: 'video-consult', symptoms: 'Something else, or you want to talk it through', short: 'Video visit' },
+];
+
 export default function GetStarted() {
   usePageMeta('Services & pricing', 'Choose a service and see the flat fee upfront: UTI, respiratory infection and STI check-ins, video visits and ongoing care.');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'async' | 'video' | 'subscription'>('all');
@@ -39,7 +47,7 @@ export default function GetStarted() {
             Choose a service. <span className="gradient-text">Care in minutes.</span>
           </h1>
           <p className="section-subheading mx-auto max-w-2xl">
-            Transparent flat fees with guaranteed clinician review time. Select your concern to begin your confidential intake.
+            Transparent flat fees, shown before you start. Select your concern to begin your confidential intake.
           </p>
 
           {/* FILTER TABS */}
@@ -63,6 +71,36 @@ export default function GetStarted() {
               </button>
             ))}
           </div>
+        </section>
+
+        {/* WHICH VISIT DO I NEED? */}
+        <section aria-labelledby="which-visit" className="mb-10">
+          <GlassCard padding="md">
+            <h2 id="which-visit" className="text-lg font-extrabold text-slate-deep">Which visit do I need?</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Pick what sounds most like you. A physician reviews every visit and will tell you if you need a different kind of care.
+            </p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {visitChooser.map((choice) => {
+                const service = treatments.find((t) => t.id === choice.id);
+                const label = isBookable(choice.id) ? `${choice.short} · ${service?.price ?? ''}` : `${choice.short} · coming soon`;
+                return (
+                  <li key={choice.id}>
+                    <Link
+                      to={`/booking?treatment=${choice.id}`}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white/70 px-4 py-3 text-sm transition-colors hover:border-teal-accent/40 hover:bg-white"
+                    >
+                      <span>
+                        <span className="block font-bold text-slate-800">{choice.symptoms}</span>
+                        <span className="mt-0.5 block text-xs text-slate-500">{label}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-teal-accent">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </GlassCard>
         </section>
 
         {/* SERVICES BREAKDOWN GRID */}
@@ -107,7 +145,7 @@ export default function GetStarted() {
                         {service.price}
                       </span>
                       <span className="block whitespace-nowrap text-[10px] font-semibold text-slate-400">
-                        {service.mode === 'subscription' || service.subscriptionRequired ? 'Billed monthly' : 'Flat fee'}
+                        {service.mode === 'subscription' || service.subscriptionRequired ? 'Billed monthly' : 'Visit fee'}
                       </span>
                     </div>
                   </div>
@@ -120,8 +158,9 @@ export default function GetStarted() {
 
                   {/* Title & Description */}
                   <h2 className="mt-4 text-xl font-extrabold text-slate-deep">
-                    {service.name}
+                    {service.plainName ?? service.name}
                   </h2>
+                  {service.plainName && <p className="mt-1 text-xs font-semibold text-slate-500">{service.name}</p>}
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {service.description}
                   </p>
@@ -196,7 +235,7 @@ export default function GetStarted() {
               Zero surprise billing. Zero insurance runarounds.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Unlike traditional clinics that send unexpected hospital facility fees months later, Curbside Health is 100% flat fee. You know the exact cost before answering a single question. Eligible for HSA/FSA reimbursement.
+              Unlike traditional clinics that send unexpected hospital facility fees months later, Curbside Health is 100% flat fee. You know the exact cost before answering a single question. The fee covers your visit only; any prescription is paid for separately at your pharmacy. Eligible for HSA/FSA reimbursement.
             </p>
           </div>
 
